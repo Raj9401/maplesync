@@ -20,3 +20,8 @@ reconciliar/.trigger/
 # OS / editor
 .DS_Store
 Thumbs.db
+.env.*
+*.env
+credentials.json
+*.key
+.credentials

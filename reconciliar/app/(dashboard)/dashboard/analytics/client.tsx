@@ -124,8 +124,8 @@ function StatCard({
           )}
         </div>
         <div className="mt-4">
-          <p className="text-sm font-medium text-muted-foreground">{title}</p>
-          <p className="mt-1 text-3xl font-bold tracking-tight text-foreground">{value}</p>
+          <p className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">{title}</p>
+          <p className="mt-2 font-serif-display text-4xl font-light tracking-tight text-foreground">{value}</p>
         </div>
         {change && (
           <div className="mt-3 flex items-center gap-2">
@@ -198,18 +198,18 @@ export function AnalyticsDashboardClient({
   const hasAlerts = advancedInsights.flaggedCount > 0 || advancedInsights.failedCount > 0;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8 animate-float-in">
       {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="flex items-center gap-2">
-            <div className="rounded-xl bg-gradient-to-br from-brand to-brand-strong p-2 text-white shadow-brand-sm">
-              <BarChart3 className="h-5 w-5" />
-            </div>
-            <h1 className="text-2xl font-bold tracking-tight">Analytics</h1>
-          </div>
-          <p className="mt-2 text-muted-foreground">
-            Real-time Interac e-Transfer intelligence
+          <span className="text-xs font-medium uppercase tracking-[0.22em] text-foreground/50">
+            § Analytics · Live intelligence
+          </span>
+          <h1 className="mt-4 font-serif-display text-h2 font-light tracking-tight">
+            Revenue, <span className="italic text-accent">at a glance.</span>
+          </h1>
+          <p className="mt-2 text-body text-foreground/70">
+            Real-time Interac e-Transfer intelligence for your workspaces.
           </p>
         </div>
         <Suspense fallback={null}>
@@ -229,26 +229,26 @@ export function AnalyticsDashboardClient({
       )}
 
       {/* Hero Revenue Card */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand via-brand to-brand-strong p-8 text-white shadow-brand">
-        <div className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-white/10 blur-3xl" />
+      <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand via-brand to-brand/90 p-8 text-brand-foreground shadow-brand">
+        <div className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-accent/30 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-brand-strong/30 blur-3xl" />
-        <div className="pointer-events-none absolute right-1/4 top-1/2 h-40 w-40 rounded-full bg-white/5 blur-2xl" />
+        <div className="pointer-events-none absolute right-1/4 top-1/2 h-40 w-40 rounded-full bg-brand-foreground/5 blur-2xl" />
         
         <div className="relative z-10">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-sm font-medium backdrop-blur-sm">
+              <div className="inline-flex items-center gap-2 rounded-full bg-brand-foreground/15 px-3 py-1 text-xs font-medium uppercase tracking-[0.2em] backdrop-blur-sm">
                 <Sparkles className="h-3.5 w-3.5" />
                 Total Revenue
               </div>
-              <div className="text-5xl font-bold tracking-tight lg:text-6xl">
+              <div className="font-serif-display text-6xl font-light tracking-tight lg:text-7xl">
                 {formatCurrency(metrics.totalRevenue)}
               </div>
               <div className="flex flex-wrap items-center gap-3">
                 {growth !== null && (
                   <span
                     className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold backdrop-blur-sm ${
-                      growthPositive ? "bg-white/20" : "bg-black/20"
+                      growthPositive ? "bg-accent/30" : "bg-destructive/30"
                     }`}
                   >
                     {growthPositive ? <TrendingUp className="h-4 w-4" /> : <TrendingDown className="h-4 w-4" />}
@@ -256,13 +256,13 @@ export function AnalyticsDashboardClient({
                     {growth.toFixed(1)}% vs previous
                   </span>
                 )}
-                <span className="text-white/70">
+                <span className="text-brand-foreground/70">
                   {metrics.paymentCount.toLocaleString()} payments processed
                 </span>
               </div>
             </div>
             <div className="w-full max-w-sm">
-              <p className="mb-2 text-sm text-white/60">30-day trend</p>
+              <p className="mb-2 text-xs uppercase tracking-[0.2em] text-brand-foreground/60">30-day trend</p>
               <Sparkline data={timeSeries.slice(-30).map((t) => t.amount)} />
             </div>
           </div>
@@ -492,8 +492,8 @@ function InsightCard({
 
   return (
     <div className={`rounded-2xl bg-gradient-to-br ${gradients[color]} border border-border p-5`}>
-      <p className="text-sm font-medium text-muted-foreground">{label}</p>
-      <p className={`mt-1 text-3xl font-bold tracking-tight ${textColors[color]}`}>{value}</p>
+      <p className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">{label}</p>
+      <p className={`mt-2 font-serif-display text-4xl font-light tracking-tight ${textColors[color]}`}>{value}</p>
       <p className="mt-1 text-xs text-muted-foreground">{subtext}</p>
     </div>
   );

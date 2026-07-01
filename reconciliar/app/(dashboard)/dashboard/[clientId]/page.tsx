@@ -140,12 +140,15 @@ export default async function ClientPage({ params, searchParams }: Props) {
         </Link>
       </div>
 
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <h1 className="text-h2 font-semibold tracking-tight text-mercury-ink">
+          <span className="text-xs font-medium uppercase tracking-[0.22em] text-foreground/50">
+            § Workspace
+          </span>
+          <h1 className="mt-4 font-serif-display text-h2 font-light tracking-tight">
             {client.name}
           </h1>
-          <p className="mt-1 text-body text-mercury-muted">
+          <p className="mt-2 text-body text-foreground/70">
             Interac inbox and transfer overview
           </p>
         </div>
@@ -156,7 +159,15 @@ export default async function ClientPage({ params, searchParams }: Props) {
             </Badge>
           )}
           <Link href="/dashboard/analytics">
-            <Button variant="default">View Analytics</Button>
+            <Button
+              variant="default"
+              className="group rounded-full bg-foreground pl-5 pr-2 h-11 text-background hover:bg-foreground/90"
+            >
+              View Analytics
+              <span className="ml-3 flex h-8 w-8 items-center justify-center rounded-full bg-accent text-accent-foreground transition-transform group-hover:translate-x-0.5">
+                →
+              </span>
+            </Button>
           </Link>
         </div>
       </div>

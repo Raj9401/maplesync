@@ -64,101 +64,154 @@ export function OnboardingClient({ workspace, gmailConnected }: Props) {
     : "#";
 
   return (
-    <div className="mx-auto max-w-2xl space-y-8">
+    <div className="mx-auto max-w-3xl space-y-12 animate-float-in">
       <div className="text-center">
-        <h1 className="text-h2 font-semibold tracking-tight text-mercury-ink">
-          Welcome to MapleSync
+        <span className="text-xs font-medium uppercase tracking-[0.22em] text-foreground/50">
+          § Onboarding · Two-step setup
+        </span>
+        <h1 className="mt-4 font-serif-display text-h2 font-light tracking-tight">
+          Welcome to <span className="italic text-accent">MapleSync.</span>
         </h1>
-        <p className="mt-3 text-body text-mercury-muted">
-          Set up your Interac e-Transfer analytics in two quick steps
+        <p className="mx-auto mt-4 max-w-xl text-body text-foreground/70">
+          Set up your Interac e-Transfer analytics in two quick steps — no
+          credit card, no spreadsheets.
         </p>
       </div>
 
       <div className="flex items-center justify-center gap-4 text-sm">
         <StepIndicator n={1} label="Workspace" active={step >= 1} done={step > 1} />
-        <div className="h-px w-8 bg-border" />
+        <div className="h-px w-12 bg-border" />
         <StepIndicator n={2} label="Connect Gmail" active={step >= 2} done={step > 2} />
-        <div className="h-px w-8 bg-border" />
+        <div className="h-px w-12 bg-border" />
         <StepIndicator n={3} label="Analytics" active={step >= 3} done={false} />
       </div>
 
       {!createdWorkspace ? (
-        <Card>
+        <Card className="border-border/70 shadow-editorial">
           <CardHeader>
-            <CardTitle>Create your workspace</CardTitle>
+            <CardTitle className="font-serif-display text-2xl font-medium tracking-tight">
+              Create your workspace
+            </CardTitle>
             <CardDescription>
               Name the business or inbox you want to track Interac payments for
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <form onSubmit={handleCreateWorkspace} className="space-y-4">
+            <form onSubmit={handleCreateWorkspace} className="space-y-5">
               <div className="grid gap-2">
-                <Label htmlFor="workspaceName">Workspace name</Label>
+                <Label htmlFor="workspaceName" className="text-xs uppercase tracking-[0.18em] text-foreground/60">
+                  Workspace name
+                </Label>
                 <Input
                   id="workspaceName"
+                  data-testid="onboarding-workspace-name-input"
                   placeholder="e.g. My Business"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
                   minLength={2}
                   autoFocus
+                  className="h-12 rounded-full px-5"
                 />
               </div>
               {error && <p className="text-sm text-destructive">{error}</p>}
-              <Button type="submit" disabled={loading || name.trim().length < 2}>
+              <Button
+                type="submit"
+                data-testid="onboarding-create-workspace-btn"
+                disabled={loading || name.trim().length < 2}
+                className="group h-12 rounded-full bg-foreground pl-6 pr-2 text-background hover:bg-foreground/90"
+              >
                 {loading ? "Creating…" : "Continue"}
+                <span className="ml-3 flex h-8 w-8 items-center justify-center rounded-full bg-accent text-accent-foreground transition-transform group-hover:translate-x-0.5">
+                  →
+                </span>
               </Button>
             </form>
           </CardContent>
         </Card>
       ) : (
-        <Card>
+        <Card className="border-border/70 shadow-editorial">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Mail className="h-5 w-5" />
+            <CardTitle className="flex items-center gap-3 font-serif-display text-2xl font-medium tracking-tight">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-foreground text-background">
+                <Mail className="h-4 w-4 text-accent" />
+              </span>
               Connect Gmail
             </CardTitle>
             <CardDescription>
               MapleSync needs read-only access to find Interac e-Transfer
               notification emails in{" "}
-              <span className="font-medium">{createdWorkspace.name}</span>
+              <span className="font-serif-display italic text-accent">
+                {createdWorkspace.name}
+              </span>
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
-            <div className="rounded-card border border-mercury-line bg-mercury-fog/50 p-5 space-y-3">
-              <div className="flex items-start gap-3">
-                <Shield className="h-5 w-5 text-primary mt-0.5 shrink-0" />
+            <div className="relative overflow-hidden rounded-2xl border border-border bg-muted/40 p-6">
+              <div className="flex items-start gap-4">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-foreground text-background">
+                  <Shield className="h-4 w-4 text-accent" />
+                </div>
                 <div className="text-sm">
-                  <p className="font-medium">Read-only & secure</p>
-                  <p className="text-muted-foreground mt-1">
+                  <p className="font-medium text-foreground">
+                    Read-only & secure
+                  </p>
+                  <p className="mt-1 text-foreground/70">
                     We only read emails from{" "}
-                    <code className="text-xs">notify@payments.interac.ca</code>.
-                    MapleSync cannot send, delete, or modify your emails.
+                    <code className="rounded bg-card px-1.5 py-0.5 text-xs text-foreground">
+                      notify@payments.interac.ca
+                    </code>
+                    . MapleSync cannot send, delete, or modify your emails.
                   </p>
                 </div>
               </div>
-              <ul className="text-sm text-muted-foreground space-y-1 ml-8 list-disc">
-                <li>OAuth scoped to Gmail read-only</li>
-                <li>SPF/DKIM verification on every email</li>
-                <li>Raw email bodies are never stored</li>
+              <ul className="mt-5 space-y-2 pl-14 text-sm text-foreground/70">
+                <li className="flex items-center gap-2">
+                  <span className="h-1 w-1 rounded-full bg-accent" />
+                  OAuth scoped to Gmail read-only
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="h-1 w-1 rounded-full bg-accent" />
+                  SPF/DKIM verification on every email
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="h-1 w-1 rounded-full bg-accent" />
+                  Raw email bodies are never stored
+                </li>
               </ul>
             </div>
 
             {gmailConnected ? (
               <div className="flex flex-col items-center gap-4 py-4">
-                <CheckCircle2 className="h-12 w-12 text-green-600" />
-                <p className="text-center text-muted-foreground">
+                <CheckCircle2 className="h-14 w-14 text-accent" />
+                <p className="text-center text-foreground/70">
                   Gmail connected. Your Interac transfers are syncing in the
                   background.
                 </p>
                 <Link href="/dashboard/analytics?success=gmail_connected&syncing=1">
-                  <Button size="lg">Open Analytics Dashboard</Button>
+                  <Button
+                    size="lg"
+                    data-testid="onboarding-open-analytics-btn"
+                    className="group h-12 rounded-full bg-foreground pl-6 pr-2 text-background hover:bg-foreground/90"
+                  >
+                    Open Analytics Dashboard
+                    <span className="ml-3 flex h-8 w-8 items-center justify-center rounded-full bg-accent text-accent-foreground transition-transform group-hover:translate-x-0.5">
+                      →
+                    </span>
+                  </Button>
                 </Link>
               </div>
             ) : (
               <Link href={gmailConnectUrl}>
-                <Button size="lg" className="w-full">
+                <Button
+                  size="lg"
+                  data-testid="onboarding-connect-gmail-btn"
+                  className="group h-12 w-full rounded-full bg-foreground pl-6 pr-2 text-background hover:bg-foreground/90"
+                >
                   Connect Gmail — Read Only
+                  <span className="ml-auto flex h-8 w-8 items-center justify-center rounded-full bg-accent text-accent-foreground transition-transform group-hover:translate-x-0.5">
+                    →
+                  </span>
                 </Button>
               </Link>
             )}
@@ -181,20 +234,20 @@ function StepIndicator({
   done: boolean;
 }) {
   return (
-    <div className="flex flex-col items-center gap-1">
+    <div className="flex flex-col items-center gap-2">
       <div
-        className={`flex h-8 w-8 items-center justify-center rounded-full text-sm font-medium ${
+        className={`flex h-10 w-10 items-center justify-center rounded-full font-serif-display text-sm font-medium transition-all ${
           done
-            ? "bg-primary text-primary-foreground"
+            ? "bg-accent text-accent-foreground shadow-brand-sm"
             : active
-              ? "border-2 border-primary text-primary"
-              : "border border-muted-foreground/30 text-muted-foreground"
+              ? "border-2 border-accent text-accent"
+              : "border border-border text-foreground/40"
         }`}
       >
         {done ? <CheckCircle2 className="h-4 w-4" /> : n}
       </div>
       <span
-        className={`text-xs ${active ? "text-foreground" : "text-muted-foreground"}`}
+        className={`text-xs uppercase tracking-[0.16em] ${active ? "text-foreground" : "text-foreground/40"}`}
       >
         {label}
       </span>

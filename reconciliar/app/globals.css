@@ -4,92 +4,97 @@
 
 @layer base {
   :root {
-    --background: 220 20% 97%;
-    --foreground: 224 71% 4%;
-    --card: 0 0% 100%;
-    --card-foreground: 224 71% 4%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 224 71% 4%;
-    --primary: 221 83% 53%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 220 14% 96%;
-    --secondary-foreground: 220 9% 46%;
-    --muted: 220 14% 96%;
-    --muted-foreground: 220 9% 46%;
-    --accent: 220 14% 96%;
-    --accent-foreground: 224 71% 4%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 221 83% 53%;
-    --radius: 0.75rem;
+    /* ── Editorial Ledger palette ─────────────────────────────
+       Paper = warm cream, Ink = deep evergreen, Accent = burnt maple.
+       All existing tokens keep their names so nothing breaks.        */
+    --background: 36 33% 96%;              /* warm cream paper */
+    --foreground: 158 30% 12%;             /* deep evergreen ink */
+    --card: 40 40% 98%;                    /* lighter paper */
+    --card-foreground: 158 30% 12%;
+    --popover: 40 40% 98%;
+    --popover-foreground: 158 30% 12%;
 
-    /* Extended brand palette */
-    --brand: 221 83% 53%;
-    --brand-strong: 250 95% 62%;
-    --brand-foreground: 210 40% 98%;
-    --brand-light: 221 100% 96%;
-    --brand-muted: 221 45% 75%;
+    --primary: 158 45% 20%;                /* evergreen */
+    --primary-foreground: 40 40% 98%;
+    --secondary: 36 25% 92%;
+    --secondary-foreground: 158 30% 22%;
+    --muted: 36 22% 91%;
+    --muted-foreground: 158 12% 38%;
+    --accent: 24 88% 52%;                  /* maple amber */
+    --accent-foreground: 40 40% 98%;
+    --destructive: 4 74% 48%;
+    --destructive-foreground: 40 40% 98%;
+    --border: 36 20% 86%;
+    --input: 36 20% 86%;
+    --ring: 24 88% 52%;
+    --radius: 1rem;
 
-    /* Semantic colors */
-    --success: 142 76% 36%;
-    --success-light: 142 76% 94%;
-    --warning: 38 92% 50%;
-    --warning-light: 38 92% 94%;
-    --info: 199 89% 48%;
-    --info-light: 199 89% 94%;
+    /* Extended palette — brand pair is now Evergreen ⇢ Maple */
+    --brand: 158 45% 20%;
+    --brand-strong: 24 88% 52%;
+    --brand-foreground: 40 40% 98%;
+    --brand-light: 158 30% 92%;
+    --brand-muted: 158 20% 60%;
 
-    /* Premium shadows */
-    --shadow-brand: 221 83% 53%;
+    /* Semantic */
+    --success: 152 55% 32%;
+    --success-light: 152 50% 92%;
+    --warning: 36 92% 48%;
+    --warning-light: 36 80% 92%;
+    --info: 200 60% 38%;
+    --info-light: 200 55% 92%;
 
-    /* Mercury aliases */
-    --mercury-paper: 220 20% 97%;
-    --mercury-ink: 224 71% 4%;
-    --mercury-fog: 220 14% 96%;
-    --mercury-line: 220 13% 91%;
-    --mercury-muted: 220 9% 46%;
+    --shadow-brand: 158 45% 20%;
+
+    /* Mercury aliases stay consistent */
+    --mercury-paper: 36 33% 96%;
+    --mercury-ink: 158 30% 12%;
+    --mercury-fog: 36 22% 91%;
+    --mercury-line: 36 20% 86%;
+    --mercury-muted: 158 12% 38%;
   }
 
   .dark {
-    --background: 224 71% 4%;
-    --foreground: 210 40% 98%;
-    --card: 224 71% 6%;
-    --card-foreground: 210 40% 98%;
-    --popover: 224 71% 6%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 221 83% 53%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 215 28% 17%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 215 28% 17%;
-    --muted-foreground: 217 10% 64%;
-    --accent: 215 28% 17%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62% 50%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 215 28% 17%;
-    --input: 215 28% 17%;
-    --ring: 221 83% 53%;
+    /* Deep forest night mode with warm amber accents */
+    --background: 158 30% 6%;
+    --foreground: 36 25% 94%;
+    --card: 158 25% 9%;
+    --card-foreground: 36 25% 94%;
+    --popover: 158 25% 9%;
+    --popover-foreground: 36 25% 94%;
 
-    --brand: 221 83% 60%;
-    --brand-strong: 250 95% 70%;
-    --brand-foreground: 210 40% 98%;
-    --brand-light: 221 50% 15%;
-    --brand-muted: 221 45% 50%;
+    --primary: 24 88% 55%;
+    --primary-foreground: 158 30% 8%;
+    --secondary: 158 20% 14%;
+    --secondary-foreground: 36 25% 94%;
+    --muted: 158 20% 14%;
+    --muted-foreground: 36 12% 65%;
+    --accent: 24 88% 55%;
+    --accent-foreground: 158 30% 8%;
+    --destructive: 4 62% 52%;
+    --destructive-foreground: 36 25% 94%;
+    --border: 158 18% 18%;
+    --input: 158 18% 18%;
+    --ring: 24 88% 55%;
 
-    --success: 142 76% 46%;
-    --success-light: 142 50% 15%;
-    --warning: 38 92% 50%;
-    --warning-light: 38 50% 15%;
-    --info: 199 89% 58%;
-    --info-light: 199 50% 15%;
+    --brand: 152 45% 55%;
+    --brand-strong: 24 88% 58%;
+    --brand-foreground: 158 30% 8%;
+    --brand-light: 158 30% 14%;
+    --brand-muted: 158 20% 40%;
 
-    --mercury-paper: 224 71% 4%;
-    --mercury-ink: 210 40% 98%;
-    --mercury-fog: 215 28% 17%;
-    --mercury-line: 215 28% 17%;
-    --mercury-muted: 217 10% 64%;
+    --success: 152 55% 55%;
+    --success-light: 152 40% 16%;
+    --warning: 36 92% 55%;
+    --warning-light: 36 40% 16%;
+    --info: 200 60% 55%;
+    --info-light: 200 40% 16%;
+
+    --mercury-paper: 158 30% 6%;
+    --mercury-ink: 36 25% 94%;
+    --mercury-fog: 158 20% 14%;
+    --mercury-line: 158 18% 18%;
+    --mercury-muted: 36 12% 65%;
   }
 }
 
@@ -99,35 +104,105 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11", "cv02";
+  }
+  ::selection {
+    background: hsl(var(--accent) / 0.25);
+    color: hsl(var(--foreground));
+  }
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-display), "Fraunces", ui-serif, Georgia, serif;
+    font-feature-settings: "ss01", "ss02";
   }
 }
 
 @layer utilities {
+  /* Editorial serif utility */
+  .font-serif-display {
+    font-family: var(--font-display), "Fraunces", ui-serif, Georgia, serif;
+    font-feature-settings: "ss01", "ss02";
+  }
+  .font-mono-tabular {
+    font-family: var(--font-mono), ui-monospace, "SF Mono", Menlo, monospace;
+    font-feature-settings: "tnum", "zero";
+  }
+
+  /* Legacy utilities preserved */
   .glass {
-    @apply bg-white/70 backdrop-blur-xl border border-white/20;
+    @apply bg-card/70 backdrop-blur-xl border border-border/40;
   }
   .glass-dark {
-    @apply bg-black/20 backdrop-blur-xl border border-white/10;
+    @apply bg-foreground/5 backdrop-blur-xl border border-foreground/10;
   }
   .gradient-brand {
-    @apply bg-gradient-to-br from-brand to-brand-strong;
+    background: linear-gradient(135deg, hsl(var(--brand)) 0%, hsl(var(--brand)) 55%, hsl(var(--brand-strong)) 100%);
   }
   .gradient-brand-light {
-    @apply bg-gradient-to-br from-brand/10 to-brand-strong/10;
+    background: linear-gradient(135deg, hsl(var(--brand-light)) 0%, hsl(var(--brand-strong) / 0.08) 100%);
   }
   .text-gradient {
-    @apply bg-gradient-to-r from-brand to-brand-strong bg-clip-text text-transparent;
+    background: linear-gradient(135deg, hsl(var(--brand)) 0%, hsl(var(--brand-strong)) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
   }
   .shadow-brand {
-    box-shadow: 0 20px 40px -15px hsl(var(--brand) / 0.4);
+    box-shadow: 0 30px 60px -25px hsl(var(--brand) / 0.35), 0 8px 20px -10px hsl(var(--brand-strong) / 0.20);
   }
   .shadow-brand-sm {
-    box-shadow: 0 8px 20px -8px hsl(var(--brand) / 0.3);
+    box-shadow: 0 10px 24px -12px hsl(var(--brand) / 0.28);
   }
   .glow-brand {
-    box-shadow: 0 0 40px -10px hsl(var(--brand) / 0.5);
+    box-shadow: 0 0 60px -12px hsl(var(--brand-strong) / 0.5);
   }
+  .shadow-editorial {
+    box-shadow: 0 1px 0 hsl(var(--border)), 0 20px 40px -20px hsl(158 30% 12% / 0.12);
+  }
+
+  /* Grain overlay — subtle organic paper texture */
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+  .dark .grain::before {
+    opacity: 0.06;
+    mix-blend-mode: screen;
+  }
+
+  /* Ledger rule — thin editorial divider */
+  .ledger-rule {
+    background-image: linear-gradient(to right, hsl(var(--border)) 50%, transparent 50%);
+    background-size: 8px 1px;
+    background-repeat: repeat-x;
+    background-position: 0 50%;
+  }
+
   .animate-pulse-slow {
     animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  @keyframes float-in {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .animate-float-in {
+    animation: float-in 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+
+  /* Marquee-like rotating underline */
+  .link-underline {
+    background-image: linear-gradient(to right, hsl(var(--accent)), hsl(var(--accent)));
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 400ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
   }
 }
