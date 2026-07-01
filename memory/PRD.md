@@ -26,7 +26,14 @@ Revamp the UI for all pages with a modern, premium look. All existing functional
 - **Onboarding**: editorial header + serif italic workspace name, pill CTA with amber circle-arrow, refined security callout.
 - **Auth pages** (sign-in / sign-up): centered editorial wrapper with paper grain + ambient glows + serif heading.
 - **Client detail page**: editorial header, pill "View Analytics" CTA.
-- **Analytics dashboard**: serif-italic H1, editorial hero revenue card (evergreen + amber halo, Fraunces `$` number), serif StatCard values, refined InsightCard.
+- **Analytics — restructured (Jan 2026 v2)**: Full restructure into a 3-tab editorial report:
+  - Masthead + evergreen hero revenue card (unchanged Fraunces `$` numbers, amber halo)
+  - Sticky editorial tab nav with Roman numerals (I Overview · II Payers · III Ledger) + amber underline
+  - **Chapter I – Overview**: 4-cell KPI band with side-accent bars (amber for primary, destructive for alerts) → revenue trend chart → weekly-rhythm heatmap (amber for peak day) → conditional alerts panel with jump-to-ledger link
+  - **Chapter II – Payers**: 4-pill insights band (total / repeat / one-time / cadence) → ranked top-5 list with #-avatars & share bar + payer breakdown bar chart side by side → repeat-vs-one-time loyalty progress bars
+  - **Chapter III – Ledger**: distribution histogram + parse status pie side by side → full transactions table
+  - Removed all off-palette cyan/blue/emerald/purple badges → unified evergreen + amber + destructive palette
+  - Editorial primitives: `Chapter`, `Panel`, `PanelHeader`, `KpiCell`, `InsightPill`
 
 ## Core Requirements (static)
 - Read-only Gmail OAuth · SPF/DKIM verification · Canadian data residency (ca-central-1) · Clerk multi-tenancy · QuickBooks match confidence engine.
