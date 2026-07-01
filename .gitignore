@@ -1,0 +1,22 @@
+# Secrets — never commit
+client_secret*.json
+*.pem
+.env
+.env*.local
+
+# MapleSync app (reconciliar/)
+reconciliar/node_modules/
+reconciliar/.next/
+reconciliar/out/
+reconciliar/build/
+reconciliar/.vercel/
+reconciliar/.env
+reconciliar/.env*.local
+reconciliar/drizzle/meta/
+reconciliar/*.tsbuildinfo
+reconciliar/pnpm-debug.log*
+reconciliar/.trigger/
+
+# OS / editor
+.DS_Store
+Thumbs.db

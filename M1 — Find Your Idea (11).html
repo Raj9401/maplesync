@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1 — Find Your Micro-SaaS Idea · SaaS IA Launchpad</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ind:#6366F1;--ind-d:#4338CA;--ind-l:#EEF2FF;
+  --vio:#8B5CF6;--grn:#10B981;--org:#F59E0B;--red:#EF4444;
+  --dark:#0D0D1A;--dark2:#1A1A2E;
+  --code:#0F172A;--code-t:#86EFAC;
+  --txt:#111827;--txt2:#6B7280;--txt3:#9CA3AF;
+  --bg:#fff;--bg2:#F9FAFB;--bd:#E5E7EB;
+}
+@media(prefers-color-scheme:dark){
+  :root{--txt:#F9FAFB;--txt2:#9CA3AF;--txt3:#6B7280;--bg:#0F0F17;--bg2:#1a1a2e;--bd:#2D2D3D}
+  .box-g{background:#022c22!important;color:#6EE7B7!important}
+  .box-g p{color:#6EE7B7!important}
+  .box-o{background:#1c1508!important}
+  .box-o p{color:#FDE68A!important}
+  .box-i{background:#1e1b4b!important}
+  .box-i p{color:#A5B4FC!important}
+  .step-item{background:#1a1a2e!important;border-color:#2D2D3D!important}
+  .step-item.current{background:#1e1b4b!important;border-color:var(--ind)!important}
+  .step-item.done{background:#0a1a0a!important}
+  .method-card{background:#1a1a2e!important;border-color:#2D2D3D!important}
+  .method-card:hover,.method-card.selected{background:#1e1b4b!important;border-color:var(--ind)!important}
+  .check-item{background:#1a1a2e!important;border-color:#2D2D3D!important}
+  .check-item.checked{background:#022c22!important}
+  .score-ring{background:#1a1a2e!important}
+  .next-card{background:#1a1a2e!important;border-color:#2D2D3D!important}
+  .btn{background:#1a1a2e!important;border-color:#2D2D3D!important;color:var(--txt)!important}
+  .btn:hover{background:#2D2D3D!important}
+}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;font-size:15px;line-height:1.6}
+
+/* LAYOUT */
+.shell{max-width:720px;margin:0 auto;padding:2rem 1.25rem 4rem}
+.progress-wrap{margin-bottom:1.75rem}
+.progress-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--txt2);margin-bottom:.5rem}
+.progress-bar{height:4px;background:var(--bd);border-radius:2px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--ind),var(--vio));border-radius:2px;transition:width .4s ease}
+
+/* SCREENS */
+.screen{display:none;animation:fadeUp .3s ease}
+.screen.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* HERO */
+.hero{background:var(--dark);border-radius:16px;padding:2rem;margin-bottom:1.25rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;background:radial-gradient(circle,rgba(99,102,241,.25) 0%,transparent 70%);border-radius:50%;pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-30px;left:20px;width:100px;height:100px;background:radial-gradient(circle,rgba(139,92,246,.15) 0%,transparent 70%);border-radius:50%;pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(99,102,241,.2);border:1px solid rgba(99,102,241,.35);border-radius:20px;padding:4px 12px;margin-bottom:1rem;font-size:11px;font-weight:700;color:#A5B4FC;letter-spacing:.06em;text-transform:uppercase}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:var(--ind);display:inline-block}
+.hero h1{font-size:28px;font-weight:900;color:#fff;line-height:1.1;margin-bottom:.75rem;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:#A5B4FC}
+.hero-sub{font-size:14px;color:#94A3B8;line-height:1.6;max-width:480px}
+.hero-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:1.25rem}
+.pill{font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px;border:1px solid rgba(99,102,241,.3);color:#A5B4FC;background:rgba(99,102,241,.1)}
+.pill-g{border-color:rgba(16,185,129,.3);color:#6EE7B7;background:rgba(16,185,129,.1)}
+
+/* MINDSET */
+.mindset-card{background:var(--dark);border-radius:12px;padding:1.5rem;margin-bottom:1rem}
+.mindset-title{font-size:17px;font-weight:700;color:#fff;margin-bottom:.75rem}
+.mindset-text{font-size:14px;color:#94A3B8;line-height:1.7}
+.mindset-text strong{color:#A5B4FC}
+.mindset-hl{margin-top:.875rem;padding:.875rem 1rem;background:rgba(99,102,241,.15);border-left:3px solid var(--ind);border-radius:0 8px 8px 0}
+.mindset-hl p{font-size:14px;color:#C7D2FE;font-weight:600;line-height:1.5}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:.65rem 1.35rem;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;border:1px solid var(--bd);background:var(--bg);color:var(--txt);transition:all .15s;text-decoration:none;font-family:inherit}
+.btn:hover{background:var(--bg2);border-color:#d1d5db}
+.btn-primary{background:var(--ind);color:#fff;border-color:var(--ind-d)}
+.btn-primary:hover{background:var(--ind-d)}
+.btn-sm{padding:.45rem 1rem;font-size:13px}
+.btn-row{display:flex;gap:.75rem;margin-top:1.5rem;flex-wrap:wrap;align-items:center}
+
+/* SECTION */
+.section-title{font-size:20px;font-weight:800;color:var(--txt);margin-bottom:.35rem;letter-spacing:-.01em}
+.section-sub{font-size:14px;color:var(--txt2);margin-bottom:1.25rem;line-height:1.6}
+
+/* METHOD GRID */
+.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.25rem}
+@media(max-width:500px){.method-grid{grid-template-columns:1fr}}
+.method-card{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:1.25rem;cursor:pointer;transition:all .2s;position:relative}
+.method-card:hover{border-color:var(--ind);background:var(--ind-l)}
+.method-card.selected{border-color:var(--ind);background:var(--ind-l);box-shadow:0 0 0 3px rgba(99,102,241,.1)}
+.method-num{width:30px;height:30px;border-radius:8px;background:var(--ind);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;margin-bottom:.875rem}
+.method-name{font-size:15px;font-weight:700;color:var(--txt);margin-bottom:.4rem}
+.method-desc{font-size:13px;color:var(--txt2);line-height:1.5}
+.diff-row{display:flex;gap:4px;align-items:center;margin-top:.75rem}
+.diff-d{width:9px;height:9px;border-radius:50%;background:var(--grn)}
+.diff-d.off{background:var(--bd)}
+.diff-lbl{font-size:11px;color:var(--txt3);margin-left:4px}
+
+/* NAV BREADCRUMB */
+.nav-top{display:flex;align-items:center;gap:6px;margin-bottom:1.25rem;font-size:13px;color:var(--txt2)}
+.nav-btn{background:none;border:none;cursor:pointer;color:var(--ind);font-size:13px;padding:0;font-weight:600;font-family:inherit}
+.nav-sep{color:var(--txt3)}
+
+/* STEPS */
+.step-list{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.25rem}
+.step-item{display:flex;gap:.875rem;align-items:flex-start;padding:.875rem 1rem;border-radius:10px;border:1px solid var(--bd);background:var(--bg);transition:all .2s;cursor:pointer}
+.step-item.locked{opacity:.4;cursor:not-allowed}
+.step-item.done{background:#F0FDF4;border-color:rgba(16,185,129,.2)}
+.step-item.current{border-color:var(--ind);background:var(--ind-l)}
+.step-circle{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;margin-top:2px;transition:all .2s;color:var(--txt2)}
+.step-item.done .step-circle{background:var(--grn);border-color:var(--grn);color:#fff}
+.step-item.current .step-circle{background:var(--ind);border-color:var(--ind);color:#fff}
+.step-body{flex:1}
+.step-title{font-size:14.5px;font-weight:700;color:var(--txt);margin-bottom:.25rem;line-height:1.35}
+.step-item.done .step-title{color:var(--txt2)}
+.step-desc{font-size:13px;color:var(--txt2);line-height:1.5}
+.step-meta{display:flex;align-items:center;gap:1rem;margin-top:.5rem;flex-wrap:wrap}
+.step-time{font-size:12px;color:var(--org);font-weight:600;display:flex;align-items:center;gap:4px}
+.step-link{font-size:12px;color:var(--ind);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.step-link:hover{text-decoration:underline}
+.step-action{margin-top:.5rem;font-size:12px;font-weight:600;color:var(--ind)}
+.step-item.current .step-action{display:block}
+.step-item:not(.current) .step-action{display:none}
+
+/* PROMPT */
+.prompt-wrap{margin:1rem 0 1.25rem}
+.prompt-toggle{display:flex;align-items:center;gap:8px;padding:.75rem 1rem;background:var(--code);border-radius:10px 10px 0 0;cursor:pointer;border:none;width:100%;color:#A5B4FC;font-size:13px;font-weight:600;transition:background .15s;font-family:inherit}
+.prompt-toggle.closed{border-radius:10px}
+.prompt-toggle:hover{background:#1e2d3d}
+.prompt-toggle svg{flex-shrink:0}
+.ptag{display:inline-block;background:rgba(99,102,241,.25);border-radius:4px;padding:1px 8px;font-size:10px;font-weight:700;color:#A5B4FC;letter-spacing:.06em;text-transform:uppercase;margin-left:auto}
+.pchev{margin-left:6px;transition:transform .25s;color:#A5B4FC}
+.prompt-body{background:var(--code);border-radius:0 0 10px 10px;padding:1.25rem;font-family:'Courier New',Courier,monospace;font-size:12px;line-height:1.8;color:var(--code-t);border-top:1px solid rgba(255,255,255,.07);display:none;position:relative;overflow-x:auto;white-space:pre}
+.prompt-body.open{display:block}
+.pc{color:#374151}.pk{color:#A5B4FC}.pv{color:#F9A8D4}.ps{color:#86EFAC}.pw{color:#FDE68A}
+.copy-btn{position:absolute;top:.75rem;right:.75rem;display:flex;align-items:center;gap:5px;padding:.35rem .8rem;border:1px solid rgba(255,255,255,.15);border-radius:6px;background:rgba(255,255,255,.08);color:#94A3B8;font-size:11px;cursor:pointer;font-family:inherit;font-weight:600;white-space:nowrap}
+.copy-btn:hover{background:rgba(255,255,255,.15)}
+.copy-btn.copied{color:#86EFAC;border-color:rgba(134,239,172,.3)}
+
+/* INFO BOXES */
+.box{border-radius:0 10px 10px 0;padding:1rem 1.25rem;margin:.875rem 0;font-size:13.5px;line-height:1.65}
+.box-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:.5rem;display:block}
+.box-g{background:#F0FDF4;border-left:3px solid var(--grn)}
+.box-g .box-lbl{color:#059669}
+.box-g p{color:#065F46}
+.box-o{background:#FFFBEB;border-left:3px solid var(--org)}
+.box-o .box-lbl{color:#D97706}
+.box-o p{color:#92400E}
+.box-i{background:var(--ind-l);border-left:3px solid var(--ind)}
+.box-i .box-lbl{color:var(--ind)}
+.box-i p{color:#3730A3}
+
+/* CHECKLIST */
+.check-list{display:flex;flex-direction:column;gap:.5rem;margin:1rem 0 1.25rem}
+.check-item{display:flex;align-items:flex-start;gap:.875rem;padding:.875rem 1rem;border-radius:10px;border:1px solid var(--bd);background:var(--bg);cursor:pointer;transition:all .2s;-webkit-tap-highlight-color:transparent}
+.check-item:hover{border-color:var(--ind);background:var(--ind-l)}
+.check-item.checked{background:#F0FDF4;border-color:rgba(16,185,129,.25)}
+.check-box{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--bd);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:all .2s}
+.check-item.checked .check-box{background:var(--grn);border-color:var(--grn)}
+.check-icon{display:none;width:12px;height:12px}
+.check-item.checked .check-icon{display:block}
+.check-text{font-size:14px;color:var(--txt);line-height:1.5;font-weight:500}
+.check-item.checked .check-text{color:var(--txt2);font-weight:400}
+
+/* SCORE */
+.score-ring{display:flex;align-items:center;justify-content:center;gap:2rem;padding:1.5rem;background:var(--bg2);border-radius:12px;margin:.875rem 0;border:1px solid var(--bd)}
+.score-num{font-size:40px;font-weight:900;color:var(--ind);line-height:1}
+.score-label{font-size:13px;color:var(--txt2);margin-top:.25rem}
+.score-status{font-size:15px;font-weight:700;max-width:200px;line-height:1.4}
+.score-status.pass{color:var(--grn)}
+.score-status.warn{color:var(--org)}
+.score-status.fail{color:var(--red)}
+.score-status.neutral{color:var(--txt2)}
+
+/* DONE */
+.done-card{background:var(--dark);border-radius:16px;padding:2.5rem 2rem;text-align:center;margin-bottom:1.25rem}
+.done-emoji{font-size:44px;margin-bottom:1rem;display:block}
+.done-title{font-size:22px;font-weight:900;color:#fff;margin-bottom:.75rem}
+.done-sub{font-size:14px;color:#94A3B8;line-height:1.65;max-width:400px;margin:0 auto}
+.next-card{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:1rem 1.25rem;margin-bottom:.625rem;display:flex;align-items:center;gap:1rem}
+.next-num{width:40px;height:40px;border-radius:10px;background:var(--ind);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;flex-shrink:0}
+.next-info-title{font-size:14.5px;font-weight:700;color:var(--txt);margin-bottom:.2rem}
+.next-info-sub{font-size:13px;color:var(--txt2);line-height:1.45}
+
+/* FOOTER */
+.site-footer{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;flex-wrap:gap;gap:.5rem}
+.site-footer span{font-size:12px;color:var(--txt3)}
+.site-footer a{color:var(--ind);text-decoration:none;font-weight:600;font-size:12px}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <div class="progress-wrap">
+    <div class="progress-meta">
+      <span id="phase-txt">Introduction</span>
+      <span id="phase-pct">0%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+  </div>
+
+  <!-- ─── SCREEN 0 : INTRO ─── -->
+  <div class="screen active" id="s0">
+    <div class="hero">
+      <div class="hero-badge"><span class="hero-dot"></span>SaaS IA Launchpad &nbsp;·&nbsp; Module 1</div>
+      <h1>Find your<br><em>micro-SaaS idea</em></h1>
+      <p class="hero-sub">4 methods + ready-to-paste prompts. Click each step to move forward and track your progress.</p>
+      <div class="hero-pills">
+        <span class="pill">4 methods</span>
+        <span class="pill">4 prompts</span>
+        <span class="pill pill-g">Target: €1k – €20k/month</span>
+        <span class="pill pill-g">60 min max</span>
+      </div>
+    </div>
+    <div class="mindset-card">
+      <div class="mindset-title">The goal is NOT to build a $100k MRR unicorn</div>
+      <div class="mindset-text">
+        Most SaaS products will never hit $100k MRR — and that is <strong>perfectly fine</strong>.
+        What we are building here is a <strong>micro-SaaS</strong>: one product that solves one precise problem
+        for one precise niche, built in 48h, generating between <strong>€1,000 and €20,000/month in predictable recurring revenue</strong>.
+        <div class="mindset-hl"><p>A micro-SaaS at €5k MRR = €60k/year. Solo. No team. No investors. That is the only target of this module.</p></div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="go(1)">Choose my method &rarr;</button>
+    </div>
+  </div>
+
+  <!-- ─── SCREEN 1 : CHOOSE METHOD ─── -->
+  <div class="screen" id="s1">
+    <div class="section-title">Which method fits your situation?</div>
+    <div class="section-sub">Choose one method. You can do several, but start with one and finish it.</div>
+    <div class="method-grid">
+      <div class="method-card" id="mc1" onclick="selectMethod(1)">
+        <div class="method-num">01</div>
+        <div class="method-name">Trust MRR</div>
+        <div class="method-desc">Replicate what is already making money. Market validated by someone else, minimum risk.</div>
+        <div class="diff-row"><div class="diff-d"></div><div class="diff-d off"></div><div class="diff-d off"></div><span class="diff-lbl">Easy &middot; 35 min</span></div>
+      </div>
+      <div class="method-card" id="mc2" onclick="selectMethod(2)">
+        <div class="method-num">02</div>
+        <div class="method-name">Perplexity + Reddit</div>
+        <div class="method-desc">Find real problems people have with an AI prompt. Demand-first, already frustrated audience.</div>
+        <div class="diff-row"><div class="diff-d"></div><div class="diff-d"></div><div class="diff-d off"></div><span class="diff-lbl">Medium &middot; 45 min</span></div>
+      </div>
+      <div class="method-card" id="mc3" onclick="selectMethod(3)">
+        <div class="method-num">03</div>
+        <div class="method-name">Feature manquante</div>
+        <div class="method-desc">Build what big SaaS companies ignore. Captive audience already looking for a solution.</div>
+        <div class="diff-row"><div class="diff-d"></div><div class="diff-d"></div><div class="diff-d off"></div><span class="diff-lbl">Medium &middot; 30 min</span></div>
+      </div>
+      <div class="method-card" id="mc4" onclick="selectMethod(4)">
+        <div class="method-num">04</div>
+        <div class="method-name">Your own problem</div>
+        <div class="method-desc">You are your first customer. The most authentic path — but validate before coding.</div>
+        <div class="diff-row"><div class="diff-d"></div><div class="diff-d off"></div><div class="diff-d off"></div><span class="diff-lbl">Easy &middot; 20 min</span></div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" onclick="go(0)">&larr; Back</button>
+      <button class="btn btn-primary" id="btn-method" style="display:none" onclick="go(2)">See the steps &rarr;</button>
+    </div>
+  </div>
+
+  <!-- ─── SCREEN 2 : STEPS ─── -->
+  <div class="screen" id="s2">
+    <div class="nav-top">
+      <button class="nav-btn" onclick="go(1)">Methods</button>
+      <span class="nav-sep">/</span>
+      <span id="method-breadcrumb">Method 01</span>
+    </div>
+    <div class="section-title" id="method-title"></div>
+    <div class="section-sub" id="method-sub"></div>
+    <div class="step-list" id="step-list"></div>
+    <div id="prompt-area"></div>
+    <div id="method-boxes"></div>
+    <div class="btn-row">
+      <button class="btn" onclick="go(1)">&larr; Change method</button>
+      <button class="btn btn-primary" id="btn-validate" style="display:none" onclick="go(3)">Validate my idea &rarr;</button>
+    </div>
+  </div>
+
+  <!-- ─── SCREEN 3 : VALIDATION ─── -->
+  <div class="screen" id="s3">
+    <div class="nav-top">
+      <button class="nav-btn" onclick="go(2)">Steps</button>
+      <span class="nav-sep">/</span>
+      <span>Validation</span>
+    </div>
+    <div class="section-title">Validate your idea before Module 2</div>
+    <div class="section-sub">Check the criteria that apply to your idea. You need <strong>5 out of 7 minimum</strong> to proceed. Below that, change your idea &mdash; 30 min is enough to restart.</div>
+    <div class="check-list" id="check-list"></div>
+    <div class="score-ring">
+      <div style="text-align:center">
+        <div class="score-num" id="score-num">0 / 7</div>
+        <div class="score-label">criteria checked</div>
+      </div>
+      <div class="score-status neutral" id="score-status">Start checking the boxes &#x2191;</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" onclick="go(2)">&larr; Back</button>
+      <button class="btn btn-primary" id="btn-finish" style="display:none" onclick="go(4)">Finish the module &rarr;</button>
+    </div>
+  </div>
+
+  <!-- ─── SCREEN 4 : DONE ─── -->
+  <div class="screen" id="s4">
+    <div class="done-card">
+      <span class="done-emoji">&#x1F680;</span>
+      <div class="done-title">Module 1 complete!</div>
+      <div class="done-sub">You have a market-validated idea. You are ready for Module 2: generate your PRD with Manus in 10 minutes.</div>
+    </div>
+    <div class="next-card">
+      <div class="next-num">M2</div>
+      <div>
+        <div class="next-info-title">Generate your PRD with Manus (10 min)</div>
+        <div class="next-info-sub">A mega-prompt to get a full PRD + a ready-to-paste Bolt.new prompt.</div>
+      </div>
+    </div>
+    <div class="next-card">
+      <div class="next-num" style="background:var(--org)">M3</div>
+      <div>
+        <div class="next-info-title">Build with Bolt.new + N8N</div>
+        <div class="next-info-sub">Paste the Bolt prompt, find the N8N workflow, connect Stripe.</div>
+      </div>
+    </div>
+    <div class="btn-row" style="margin-top:1.25rem;justify-content:center">
+      <button class="btn" onclick="resetAll()">&#x21BB; Restart module</button><a class="btn btn-primary" href="https://www.skool.com/launch-saascom-9830/classroom" target="_blank">Keep going &rarr;</a>
+    </div>
+  </div>
+
+  <div class="site-footer">
+    <span>SaaS IA Launchpad &middot; Module 1</span>
+    <a href="https://www.skool.com/launch-saascom-9830/classroom" target="_blank">launch-saas.com</a>
+  </div>
+</div>
+
+<script>
+const METHODS = {
+  1:{
+    name:"Trust MRR — Replicate what is already making money",
+    sub:"Go to trustmrr.com, spot SaaS with proven MRR, read their negative reviews and find your differentiating angle.",
+    breadcrumb:"Method 01 &middot; Trust MRR",
+    steps:[
+      {t:"Open trustmrr.com and set the filters",d:"Filter: MRR between $500 and $15,000 &middot; Founded &lt; 3 years &middot; 1&ndash;3 founders max. This removes the giants and keeps replicable micro-SaaS.",time:"5 min",link:"https://trustmrr.com"},
+      {t:"Spot 3 SaaS with few features and high MRR",d:"A simple SaaS at $3k MRR = opportunity. Note the name, MRR, number of features, monthly price and founder profile.",time:"10 min"},
+      {t:"Read negative reviews on G2 and Capterra",d:'Search "[Name] review" or "[Name] alternative" on Google. Read 1&ndash;3 star reviews. Each recurring frustration = your differentiating feature.',time:"15 min",link:"https://g2.com"},
+      {t:"Write your positioning in 1 sentence",d:'Craft this sentence: "I do what [X] does but [simpler / cheaper / with AI / for [precise niche]]." Example: "I do what PdfToChat does but with Claude API (10x faster) at $9/month."',time:"5 min"},
+    ],
+    hasPrompt:false,
+    box:{type:"g",lbl:"&#x1F4A1; Real example",txt:"FeedbackArrow &middot; $2,800/month &middot; 1 founder. Negative reviews: too expensive, no Notion integration, outdated UI. &rarr; Your idea: same thing, native Notion integration, $9/month, ultra-simple UI. Target: makers and solopreneurs. Proven market, clear angle, underserved niche."},
+  },
+  2:{
+    name:"Perplexity + Reddit &mdash; Real problems people have",
+    sub:"Use Perplexity in Deep Research mode to scan Reddit and identify micro-SaaS opportunities with proven demand.",
+    breadcrumb:"Method 02 &middot; Reddit",
+    steps:[
+      {t:"Open Perplexity in Deep Research mode",d:"Go to perplexity.ai &middot; Enable the <strong>Deep Research</strong> toggle at the bottom left before sending. This mode digs deep into the web.",time:"1 min",link:"https://perplexity.ai"},
+      {t:"Copy the prompt below",d:"Click <strong>Copy prompt</strong>, then open Perplexity. You can replace [YOUR NICHE] with a specific domain, or remove it for a broad search.",time:"2 min"},
+      {t:"Paste and launch &mdash; wait 3&ndash;4 minutes",d:"Perplexity will scan Reddit in real time. Results take 2&ndash;4 minutes. Read the returned opportunities and note the ones that interest you.",time:"10 min"},
+      {t:"Note the 3 best opportunities",d:"Keep ones where people already pay for an imperfect solution (sign of real market). Copy the data to a doc &mdash; you will need it for Module 2.",time:"5 min"},
+    ],
+    hasPrompt:true,
+    prompt:{tag:"Perplexity Prompt &mdash; Deep Research Mode",raw:`You are a market research analyst specialized in micro-SaaS.
+Fouille Reddit sur ces subreddits :
+r/entrepreneur, r/SaaS, r/startups, r/smallbusiness,
+r/freelance, r/productivity, r/nocode, r/webdev, r/automation
+
+Find posts from the last 18 months where people:
+1. Ask "is there a tool that does X?"
+2. Se plaignent qu'un outil est trop cher ou trop complexe
+3. Describe a repetitive task they wish was automated
+4. Say "someone should build this"
+
+Niche optionnelle : [TA NICHE — ou supprime cette ligne]
+
+For each opportunity:
+· Exact problem in their own words
+· Volume of interest (upvotes + frequency of the problem)
+· Existing solutions and why they fail
+· Precise gap to fill
+· Estimated willingness to pay (based on current prices)
+· Build difficulty with Bolt.new + N8N (1 to 5)
+· Exemples de posts Reddit (liens si possible)
+
+Filtres — garde uniquement :
+→ Solutions existantes > 50$/mois (marge pour un concurrent)
+→ OU aucune solution satisfaisante
+→ OU les gens utilisent des hacks manuels
+→ Target MRR potential: $1,000 to $20,000/month
+
+Output: table ranked by opportunity score
+(market size × buildability). Be direct and factual.`,
+      html:`<span class='pc'>// Paste into Perplexity (Deep Research ON) &middot; perplexity.ai</span>
+
+<span class='pw'>You are a market research analyst specialized in micro-SaaS.
+Deep-scan Reddit across these subreddits:</span>
+<span class='pk'>r/entrepreneur, r/SaaS, r/startups, r/smallbusiness,
+r/freelance, r/productivity, r/nocode, r/webdev, r/automation</span>
+
+<span class='pw'>Find posts from the last 18 months where people:</span>
+<span class='pk'>1.</span> <span class='pw'>Ask "is there a tool that does X?"</span>
+<span class='pk'>2.</span> <span class='pw'>Complain that a tool is too expensive or too complex</span>
+<span class='pk'>3.</span> <span class='pw'>Describe a repetitive task they wish was automated</span>
+<span class='pk'>4.</span> <span class='pw'>Say "someone should build this"</span>
+
+<span class='pw'>Optional niche:</span> <span class='ps'>[YOUR NICHE &mdash; or remove this line]</span>
+
+<span class='pw'>For each opportunity:</span>
+<span class='pv'>&middot; Exact problem in their own words
+&middot; Volume of interest (upvotes + frequency)
+&middot; Existing solutions and why they fail
+&middot; Precise gap to fill
+&middot; Estimated willingness to pay
+&middot; Build difficulty with Bolt.new + N8N (1 to 5)
+&middot; Example Reddit posts (links if possible)</span>
+
+<span class='pk'>Filters &mdash; keep only:</span>
+<span class='pw'>&rarr; Existing solutions &gt; $50/month
+&rarr; OR no satisfying solution
+&rarr; Target MRR potential: $1,000 to $20,000/month</span>
+
+<span class='pw'>Output: table ranked by opportunity score.</span>`},
+    box:{type:"i",lbl:"&#x1F4CC; How to read the results",txt:"Keep the 3 opportunities with the highest score. Verify people already pay (even imperfectly) &mdash; that is the real market proof. Note the Reddit post links: you can reply directly to validate your idea."},
+  },
+  3:{
+    name:"Missing feature &mdash; What big SaaS companies ignore",
+    sub:"List the SaaS tools you know, then ask Perplexity to find the features everyone has been requesting for months that nobody is building.",
+    breadcrumb:"Method 03 &middot; Feature",
+    steps:[
+      {t:"List 5 to 10 SaaS tools you use or know",d:"Notion, Stripe, Airtable, Typeform, Calendly, Mailchimp, Linear, Zapier... Write them down. No need to overthink it.",time:"5 min"},
+      {t:"Copy the prompt and replace [LIST] with your tools",d:"Copy the prompt below, replace <strong>[LIST YOUR TOOLS]</strong> with your real list. The more precise, the better the opportunities returned.",time:"2 min"},
+      {t:"Run on Perplexity and analyze the results",d:"Focus on features requested for 6+ months and never built. These are the best angles: proven market, no competition.",time:"10 min"},
+      {t:"Check that a feature can be standalone",d:"Standalone = usable without the original tool. Do people already pay for workarounds (Zapier, scripts, freelancers)? That is the green light.",time:"5 min"},
+    ],
+    hasPrompt:true,
+    prompt:{tag:"Perplexity Prompt &mdash; Feature Method",raw:`You are a product strategist specialized in SaaS opportunities.
+
+SaaS que j'utilise ou que je connais : [LISTE TES OUTILS]
+
+Pour chacun, analyse :
+1. 1–3 star reviews on G2, Capterra and Product Hunt
+2. Threads Reddit critiquant des features manquantes
+3. Feature requests ouvertes depuis 6+ mois sur leurs forums
+4. Ce que leurs concurrents ont et qu'ils n'ont pas
+
+Identifie quelles features manquantes pourraient devenir
+un micro-SaaS standalone.
+
+Criteria to keep an opportunity:
+· Solves a precise, recurring problem (1x/week min)
+· Utilisable sans l'outil original (standalone)
+· People already pay for workarounds
+· 500 to 10,000 potential users
+· Buildable Bolt.new + N8N en moins de 48h
+
+For each opportunity:
+· Missing feature and problem solved
+· Who exactly suffers (precise profile)
+· Pourquoi le SaaS original ne la construira pas
+· Positionnement du produit standalone
+· Suggested name + tagline 10 words max
+· Monthly price and realistic MRR at 12 months
+· 3 canaux d'acquisition prioritaires
+
+Rank by opportunity score.
+If an idea is saturated, say it clearly.`,
+      html:`<span class='pc'>// Replace [LIST YOUR TOOLS] with your real list</span>
+
+<span class='pw'>You are a product strategist specialized in SaaS opportunities.
+
+SaaS tools I use or know:</span> <span class='ps'>[LIST YOUR TOOLS]</span>
+
+<span class='pw'>For each, analyze:
+1. 1&ndash;3 star reviews on G2, Capterra and Product Hunt
+2. Reddit threads criticizing missing features
+3. Feature requests open for 6+ months on their forums
+4. What their competitors have that they do not
+
+Identify which missing features could become a standalone micro-SaaS.
+
+Criteria:</span>
+<span class='pv'>&middot; Solves a precise, recurring problem (1x/week min)
+&middot; Usable without the original tool (standalone)
+&middot; People already pay for workarounds
+&middot; 500 to 10,000 potential users
+&middot; Buildable with Bolt.new + N8N in under 48h</span>
+
+<span class='pw'>For each opportunity:</span>
+<span class='pv'>&middot; Missing feature and problem solved
+&middot; Who exactly suffers (precise profile)
+&middot; Why the original SaaS will never build it
+&middot; Standalone positioning + name + tagline
+&middot; Monthly price and realistic MRR at 12 months
+&middot; 3 priority acquisition channels</span>
+
+<span class='pw'>Rank by opportunity score.
+If an idea is saturated, say it clearly.</span>`},
+    box:{type:"g",lbl:"&#x1F4A1; Real example",txt:"Notion has no native feature to send emails from a database. Thousands of users have requested it since 2021. Result: tools like 'Notion Mailer' sell for $29/month. &rarr; Your micro-SaaS: automated email sequences from a Notion table. Realistic MRR at 12 months: $3k&ndash;$8k."},
+  },
+  4:{
+    name:"Your own problem &mdash; The most authentic path",
+    sub:"Identify a repetitive task that annoys you, describe it precisely, then use Perplexity to validate that others have the same problem and are willing to pay.",
+    breadcrumb:"Method 04 &middot; Your problem",
+    steps:[
+      {t:"Identify a manual task that annoys you",d:"Be precise: what exactly? How long does it take? How often? What have you already tried? Write it in 3&ndash;4 concrete sentences.",time:"5 min"},
+      {t:"Copy the prompt and describe your problem in [PROBLEM]",d:"Do not oversell your idea &mdash; just describe the problem as it is. The more precise, the more useful and actionable the analysis.",time:"5 min"},
+      {t:"Run on Perplexity and check the evidence",d:"If Perplexity finds solid evidence that others have the same problem AND pay for imperfect solutions, you have a market. Note the post links.",time:"10 min"},
+      {t:"Verify willingness to pay",d:"Do people already pay for workarounds? How much is their lost time worth per week? Your target price must be &lt; 10% of the cost of the problem.",time:"5 min"},
+    ],
+    hasPrompt:true,
+    prompt:{tag:"Perplexity Prompt &mdash; 7-point validation",raw:`You are a SaaS market validator.
+Here is a problem I face personally:
+
+[DESCRIBE YOUR PROBLEM: what you do manually,
+how long it takes, how often, what you have already tried]
+
+Full 7-point analysis:
+
+1. PROBLEM VALIDATION
+   Search Reddit, Quora, X, LinkedIn, niche forums.
+   How many others have exactly this problem?
+   Provide concrete evidence (links, posts, direct quotes).
+
+2. ANALYSE DES SOLUTIONS EXISTANTES
+   List every tool that tries to solve this problem.
+   For each: price, strengths, weaknesses, why people avoid them.
+
+3. MARKET SIZE
+   Estimate the number of people with this problem.
+   Calculate potential MRR at 0.1%, 0.5%, 1% of the market.
+
+4. IDEAL CUSTOMER PROFILE (ICP)
+   Describe precisely who suffers the most.
+   Industry, company size, role, tech level, available budget.
+
+5. MVP EN 48H
+   Version minimaliste (3 features max)
+   buildable avec Bolt.new + N8N en moins de 48h.
+
+6. PRICE AND MRR STRATEGY
+   Monthly price justified by the value delivered.
+   MRR projection from M1 to M12 (realistic, not optimistic).
+
+7. CANAUX D'ACQUISITION
+   5 online communities where these people hang out.
+   Concrete strategy for the first 10 paying customers.
+
+Be direct. If too niche or saturated, say it clearly
+and suggest 2 possible pivots. Format: structured one-pager.`,
+      html:`<span class='pc'>// Describe your problem in [PROBLEM] before sending</span>
+
+<span class='pw'>You are a SaaS market validator.
+Here is a problem I face personally:</span>
+
+<span class='ps'>[DESCRIBE YOUR PROBLEM: what you do manually,
+how long it takes, how often, what you have already tried]</span>
+
+<span class='pw'>Full 7-point analysis:</span>
+
+<span class='pk'>1. PROBLEM VALIDATION</span>
+<span class='pw'>   Reddit, Quora, X, LinkedIn, niche forums.
+   How many others have exactly this problem?
+   Concrete evidence (links, posts, quotes).</span>
+
+<span class='pk'>2. EXISTING SOLUTIONS</span>
+<span class='pw'>   Every tool that tries to solve this problem.
+   For each: price, strengths, weaknesses, why avoided.</span>
+
+<span class='pk'>3. MARKET SIZE</span>
+<span class='pw'>   Potential MRR at 0.1%, 0.5%, 1% of the market.</span>
+
+<span class='pk'>4. IDEAL CUSTOMER PROFILE (ICP)</span>
+<span class='pw'>   Industry, company size, role, tech level, budget.</span>
+
+<span class='pk'>5. 48H MVP</span>
+<span class='pw'>   3 features max &mdash; Bolt.new + N8N.</span>
+
+<span class='pk'>6. PRICE AND MRR</span>
+<span class='pw'>   Price justified by the value. M1&ndash;M12 projection.</span>
+
+<span class='pk'>7. ACQUISITION</span>
+<span class='pw'>   5 communities + strategy for the first 10 customers.</span>
+
+<span class='pw'>If too niche or saturated, say it and suggest 2 pivots.</span>`},
+    box:{type:"o",lbl:"&#x26A0;&#xFE0F; The classic trap",txt:"You may share a problem with others but have very different needs. Validate that people are willing to <strong>pay</strong> for a solution &mdash; not just that they have the problem. An unmonetizable problem is not a SaaS opportunity. The prompt will tell you honestly."},
+  }
+};
+
+const CHECKS=[
+  "People already pay to solve this problem (competitor with visible MRR)",
+  "I can describe my ideal user in 1 precise sentence (not 'everyone')",
+  "The problem occurs at least 1x per week for my target",
+  "I have a clear differentiating angle: better, cheaper or more focused",
+  "I can build an 80% functional MVP in 48h with Bolt.new + N8N",
+  "My target price is < 10% of the value I bring to my customer",
+  "I know where to find my first 10 customers (subreddit, community, niche)",
+];
+
+let cur=0, selM=null, stepsDone={}, checksDone={}, pOpen=false;
+
+function go(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  cur=n; updateProg();
+  if(n===2&&selM) renderMethod();
+  if(n===3) renderChecklist();
+  window.scrollTo({top:0,behavior:'smooth'});
+  save();
+}
+
+const PHASES=['Introduction','Choose a method','Steps','Validation','Done \u2714'];
+const PCTS=[5,20,55,85,100];
+function updateProg(){
+  document.getElementById('phase-txt').textContent=PHASES[cur]||'';
+  const p=PCTS[cur]||0;
+  document.getElementById('phase-pct').textContent=p+'%';
+  document.getElementById('prog').style.width=p+'%';
+}
+
+function selectMethod(n){
+  selM=n; stepsDone={};
+  [1,2,3,4].forEach(i=>{
+    document.getElementById('mc'+i).classList.toggle('selected',i===n);
+  });
+  document.getElementById('btn-method').style.display='inline-flex';
+  save();
+}
+
+function renderMethod(){
+  const m=METHODS[selM];
+  document.getElementById('method-title').innerHTML=m.name;
+  document.getElementById('method-sub').textContent=m.sub;
+  document.getElementById('method-breadcrumb').innerHTML=m.breadcrumb;
+  const list=document.getElementById('step-list');
+  list.innerHTML='';
+  const done=Object.keys(stepsDone).length;
+  m.steps.forEach((s,i)=>{
+    const isDone=!!stepsDone[i];
+    const isCur=!isDone&&done===i;
+    const isLocked=!isDone&&done<i;
+    const el=document.createElement('div');
+    el.className='step-item'+(isDone?' done':isCur?' current':isLocked?' locked':'');
+    el.onclick=()=>{if(!isLocked)completeStep(i);};
+    el.innerHTML=`<div class="step-circle">${isDone?'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>':i+1}</div>
+    <div class="step-body">
+      <div class="step-title">${s.t}</div>
+      <div class="step-desc">${s.d}</div>
+      <div class="step-meta">
+        ${s.time?`<span class="step-time"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> ${s.time}</span>`:''}
+        ${s.link?`<a class="step-link" href="${s.link}" target="_blank" onclick="event.stopPropagation()"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> ${s.link.replace('https://','')}</a>`:''}
+      </div>
+      ${isCur?`<div class="step-action">&#x1F449; Click to mark as done</div>`:''}
+    </div>`;
+    list.appendChild(el);
+  });
+
+  const pa=document.getElementById('prompt-area');
+  pa.innerHTML='';
+  if(m.hasPrompt&&m.prompt){
+    pa.innerHTML=`<div class="prompt-wrap">
+      <button class="prompt-toggle${pOpen?'':' closed'}" onclick="togglePrompt()" id="ptoggle">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+        <span>${m.prompt.tag}</span>
+        <svg id="pchev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-left:auto;transition:transform .25s${pOpen?';transform:rotate(180deg)':''}"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="prompt-body${pOpen?' open':''}" id="pbody">
+        <button class="copy-btn" id="copybtn" onclick="copyPrompt()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copier le prompt
+        </button>${m.prompt.html}</div></div>`;
+  }
+
+  const mb=document.getElementById('method-boxes');
+  mb.innerHTML=m.box?`<div class="box box-${m.box.type}"><span class="box-lbl">${m.box.lbl}</span><p>${m.box.txt}</p></div>`:'';
+
+  const allDone=Object.keys(stepsDone).length>=m.steps.length;
+  document.getElementById('btn-validate').style.display=allDone?'inline-flex':'none';
+}
+
+function completeStep(i){
+  stepsDone[i]=true;
+  renderMethod();
+  save();
+}
+
+function togglePrompt(){
+  pOpen=!pOpen;
+  const b=document.getElementById('pbody');
+  const c=document.getElementById('pchev');
+  const t=document.getElementById('ptoggle');
+  if(b){b.classList.toggle('open',pOpen);}
+  if(c){c.style.transform=pOpen?'rotate(180deg)':'';}
+  if(t){t.classList.toggle('closed',!pOpen);}
+}
+
+function copyPrompt(){
+  const m=METHODS[selM];
+  if(!m||!m.prompt) return;
+  navigator.clipboard.writeText(m.prompt.raw).then(()=>{
+    const btn=document.getElementById('copybtn');
+    if(!btn) return;
+    btn.classList.add('copied');
+    btn.innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Copied!';
+    setTimeout(()=>{
+      btn.classList.remove('copied');
+      btn.innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copier le prompt';
+    },2500);
+  });
+}
+
+function renderChecklist(){
+  const list=document.getElementById('check-list');
+  list.innerHTML='';
+  CHECKS.forEach((text,i)=>{
+    const checked=!!checksDone[i];
+    const el=document.createElement('div');
+    el.className='check-item'+(checked?' checked':'');
+    el.onclick=()=>toggleCheck(i);
+    el.innerHTML=`<div class="check-box">${checked?'<svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>':''}</div><div class="check-text">${text}</div>`;
+    list.appendChild(el);
+  });
+  updateScore();
+}
+
+function toggleCheck(i){
+  checksDone[i]=!checksDone[i];
+  renderChecklist();
+  save();
+}
+
+function updateScore(){
+  const count=Object.values(checksDone).filter(Boolean).length;
+  document.getElementById('score-num').textContent=count+' / 7';
+  const st=document.getElementById('score-status');
+  const btn=document.getElementById('btn-finish');
+  if(count===0){st.innerHTML='Check the boxes above &uarr;';st.className='score-status neutral';btn.style.display='none';}
+  else if(count<5){st.innerHTML=count+'/7 &mdash; Too risky. Change your idea.';st.className='score-status fail';btn.style.display='none';}
+  else if(count<7){st.innerHTML=count+'/7 &mdash; Viable, you can proceed!';st.className='score-status warn';btn.style.display='inline-flex';}
+  else{st.innerHTML='7/7 &mdash; Solid idea, go for it!';st.className='score-status pass';btn.style.display='inline-flex';}
+}
+
+function resetAll(){
+  selM=null; stepsDone={}; checksDone={}; pOpen=false;
+  [1,2,3,4].forEach(i=>document.getElementById('mc'+i).classList.remove('selected'));
+  document.getElementById('btn-method').style.display='none';
+  localStorage.removeItem('saas_m1_en');
+  go(0);
+}
+
+function save(){
+  try{localStorage.setItem('saas_m1_en',JSON.stringify({m:selM,s:stepsDone,c:checksDone,p:pOpen,sc:cur}));}catch(e){}
+}
+
+function load(){
+  try{
+    const d=JSON.parse(localStorage.getItem('saas_m1_en')||'null');
+    if(!d) return;
+    if(d.m){selM=d.m; document.getElementById('mc'+d.m).classList.add('selected'); document.getElementById('btn-method').style.display='inline-flex';}
+    if(d.s) stepsDone=d.s;
+    if(d.c) checksDone=d.c;
+    if(d.p) pOpen=d.p;
+    if(d.sc>0) go(d.sc);
+  }catch(e){}
+}
+
+load();
+</script>
+</body>
+</html>

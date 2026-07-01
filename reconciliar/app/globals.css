@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 224 71% 4%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 71% 4%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71% 4%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 9% 46%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+    --accent: 220 14% 96%;
+    --accent-foreground: 224 71% 4%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 221 83% 53%;
+    --radius: 0.75rem;
+
+    /* Extended brand palette */
+    --brand: 221 83% 53%;
+    --brand-strong: 250 95% 62%;
+    --brand-foreground: 210 40% 98%;
+    --brand-light: 221 100% 96%;
+    --brand-muted: 221 45% 75%;
+
+    /* Semantic colors */
+    --success: 142 76% 36%;
+    --success-light: 142 76% 94%;
+    --warning: 38 92% 50%;
+    --warning-light: 38 92% 94%;
+    --info: 199 89% 48%;
+    --info-light: 199 89% 94%;
+
+    /* Premium shadows */
+    --shadow-brand: 221 83% 53%;
+
+    /* Mercury aliases */
+    --mercury-paper: 220 20% 97%;
+    --mercury-ink: 224 71% 4%;
+    --mercury-fog: 220 14% 96%;
+    --mercury-line: 220 13% 91%;
+    --mercury-muted: 220 9% 46%;
+  }
+
+  .dark {
+    --background: 224 71% 4%;
+    --foreground: 210 40% 98%;
+    --card: 224 71% 6%;
+    --card-foreground: 210 40% 98%;
+    --popover: 224 71% 6%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 215 28% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 215 28% 17%;
+    --muted-foreground: 217 10% 64%;
+    --accent: 215 28% 17%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 215 28% 17%;
+    --input: 215 28% 17%;
+    --ring: 221 83% 53%;
+
+    --brand: 221 83% 60%;
+    --brand-strong: 250 95% 70%;
+    --brand-foreground: 210 40% 98%;
+    --brand-light: 221 50% 15%;
+    --brand-muted: 221 45% 50%;
+
+    --success: 142 76% 46%;
+    --success-light: 142 50% 15%;
+    --warning: 38 92% 50%;
+    --warning-light: 38 50% 15%;
+    --info: 199 89% 58%;
+    --info-light: 199 50% 15%;
+
+    --mercury-paper: 224 71% 4%;
+    --mercury-ink: 210 40% 98%;
+    --mercury-fog: 215 28% 17%;
+    --mercury-line: 215 28% 17%;
+    --mercury-muted: 217 10% 64%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/70 backdrop-blur-xl border border-white/20;
+  }
+  .glass-dark {
+    @apply bg-black/20 backdrop-blur-xl border border-white/10;
+  }
+  .gradient-brand {
+    @apply bg-gradient-to-br from-brand to-brand-strong;
+  }
+  .gradient-brand-light {
+    @apply bg-gradient-to-br from-brand/10 to-brand-strong/10;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand to-brand-strong bg-clip-text text-transparent;
+  }
+  .shadow-brand {
+    box-shadow: 0 20px 40px -15px hsl(var(--brand) / 0.4);
+  }
+  .shadow-brand-sm {
+    box-shadow: 0 8px 20px -8px hsl(var(--brand) / 0.3);
+  }
+  .glow-brand {
+    box-shadow: 0 0 40px -10px hsl(var(--brand) / 0.5);
+  }
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
