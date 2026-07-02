@@ -1,6 +1,7 @@
 "use client";
 
-import { Suspense, useMemo, useState } from "react";
+import { Suspense, useMemo } from "react";
+import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { RevenueChart } from "@/components/charts/revenue-chart";
 import { CustomerBarChart } from "@/components/charts/customer-bar-chart";
 import { StatusPieChart } from "@/components/charts/status-pie-chart";
@@ -29,6 +30,8 @@ import {
   ArrowUpRight,
   Target,
   Flame,
+  FileText,
+  Printer,
 } from "lucide-react";
 import type {
   RevenueMetrics,
@@ -73,6 +76,15 @@ const PERIODS: { key: string; label: string }[] = [
   { key: "ytd", label: "YTD" },
   { key: "all", label: "ALL" },
 ];
+
+const PERIOD_LABELS: Record<string, string> = {
+  "7d": "Last 7 days",
+  "30d": "Last 30 days",
+  "90d": "Last 90 days",
+  ytd: "Year to date",
+  all: "All time",
+  custom: "Custom range",
+};
 
 /* ─────────────────────────────────────────────────────────────
    Formatters
@@ -263,8 +275,75 @@ export function AnalyticsDashboardClient({
   payments,
   showSyncBanner,
 }: Props) {
-  const [tab, setTab] = useState<TabKey>("overview");
-  const [period, setPeriod] = useState<string>("30d");
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
+
+  /* ── Tab state via URL query ─────────────────────────── */
+  const rawTab = searchParams.get("tab");
+  const tab: TabKey = TABS.some((t) => t.key === rawTab)
+    ? (rawTab as TabKey)
+    : "overview";
+
+  function setTab(next: TabKey) {
+    const params = new URLSearchParams(searchParams.toString());
+    if (next === "overview") params.delete("tab");
+    else params.set("tab", next);
+    const qs = params.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  }
+
+  /* ── Period → drives startDate/endDate → re-queries server ── */
+  const startDate = searchParams.get("startDate");
+  const endDate = searchParams.get("endDate");
+
+  const activePeriod: string = useMemo(() => {
+    if (!startDate && !endDate) return "all";
+    if (!startDate || !endDate) return "custom";
+    const ytdStart = `${new Date().getFullYear()}-01-01`;
+    if (startDate === ytdStart) return "ytd";
+    const days = Math.round(
+      (new Date(endDate).getTime() - new Date(startDate).getTime()) / 86400000
+    );
+    if (days >= 6 && days <= 8) return "7d";
+    if (days >= 29 && days <= 31) return "30d";
+    if (days >= 89 && days <= 91) return "90d";
+    return "custom";
+  }, [startDate, endDate]);
+
+  function setPeriod(key: string) {
+    const params = new URLSearchParams(searchParams.toString());
+    const today = new Date().toISOString().split("T")[0]!;
+
+    if (key === "all") {
+      params.delete("startDate");
+      params.delete("endDate");
+    } else if (key === "ytd") {
+      params.set("startDate", `${new Date().getFullYear()}-01-01`);
+      params.set("endDate", today);
+    } else {
+      const days = ({ "7d": 7, "30d": 30, "90d": 90 } as Record<string, number>)[key] ?? 30;
+      const start = new Date();
+      start.setDate(start.getDate() - days);
+      params.set("startDate", start.toISOString().split("T")[0]!);
+      params.set("endDate", today);
+    }
+    router.push(`${pathname}?${params.toString()}`);
+  }
+
+  /* ── Export handlers ────────────────────────────────── */
+  function handleExportCsv() {
+    const params = new URLSearchParams(searchParams.toString());
+    // Strip UI-only params so backend just sees data filters
+    params.delete("tab");
+    params.delete("success");
+    params.delete("syncing");
+    window.location.href = `/api/analytics/export?${params.toString()}`;
+  }
+
+  function handlePrint() {
+    window.print();
+  }
 
   const growth = metrics.growthPercent;
   const growthPositive = growth !== null && growth >= 0;
@@ -351,7 +430,7 @@ export function AnalyticsDashboardClient({
             className="inline-flex items-center rounded-full border border-border bg-card p-1 text-xs"
           >
             {PERIODS.map((p) => {
-              const active = period === p.key;
+              const active = activePeriod === p.key;
               return (
                 <button
                   key={p.key}
@@ -373,13 +452,47 @@ export function AnalyticsDashboardClient({
             <FilterPanel clients={filterOptions.clients} senders={filterOptions.senders} />
           </Suspense>
 
-          <button
-            data-testid="export-btn"
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-2 text-xs font-medium text-foreground/80 transition-all hover:border-accent hover:text-foreground"
+          {/* Export dropdown */}
+          <details
+            data-testid="export-menu"
+            className="group relative"
           >
-            <Download className="h-3.5 w-3.5" />
-            Export
-          </button>
+            <summary
+              data-testid="export-btn"
+              className="inline-flex cursor-pointer list-none items-center gap-2 rounded-full border border-border bg-card px-3 py-2 text-xs font-medium text-foreground/80 transition-all hover:border-accent hover:text-foreground [&::-webkit-details-marker]:hidden"
+            >
+              <Download className="h-3.5 w-3.5" />
+              Export
+            </summary>
+            <div className="absolute right-0 top-full z-50 mt-2 w-56 overflow-hidden rounded-xl border border-border bg-popover shadow-editorial">
+              <button
+                onClick={handleExportCsv}
+                data-testid="export-csv"
+                className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm transition-colors hover:bg-muted"
+              >
+                <FileText className="h-4 w-4 text-accent" />
+                <div className="flex-1">
+                  <div className="font-medium">Export CSV</div>
+                  <div className="text-[10px] uppercase tracking-[0.14em] text-foreground/50">
+                    All matching transactions
+                  </div>
+                </div>
+              </button>
+              <button
+                onClick={handlePrint}
+                data-testid="export-print"
+                className="flex w-full items-center gap-3 border-t border-border px-4 py-3 text-left text-sm transition-colors hover:bg-muted"
+              >
+                <Printer className="h-4 w-4 text-accent" />
+                <div className="flex-1">
+                  <div className="font-medium">Print / Save as PDF</div>
+                  <div className="text-[10px] uppercase tracking-[0.14em] text-foreground/50">
+                    Use browser dialog
+                  </div>
+                </div>
+              </button>
+            </div>
+          </details>
         </div>
       </header>
 
@@ -601,7 +714,7 @@ export function AnalyticsDashboardClient({
               <PanelHeader
                 icon={TrendingUp}
                 title="Revenue trend"
-                desc={`Daily revenue · ${period.toUpperCase()} window`}
+                desc={`Daily revenue · ${PERIOD_LABELS[activePeriod] ?? activePeriod}`}
               />
               <div className="flex items-center gap-4 text-[11px] uppercase tracking-[0.14em] text-foreground/50">
                 <span className="inline-flex items-center gap-1.5">
@@ -777,7 +890,7 @@ export function AnalyticsDashboardClient({
                 <PanelHeader
                   icon={TrendingUp}
                   title="Revenue trend"
-                  desc={`${period.toUpperCase()} performance`}
+                  desc={`${PERIOD_LABELS[activePeriod] ?? activePeriod} performance`}
                 />
               </div>
               <div className="px-2 pb-4">

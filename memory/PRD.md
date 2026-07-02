@@ -18,27 +18,26 @@ Revamp the UI for all pages with a modern, premium look. All existing functional
 - Next.js 14 (App Router) · Clerk auth · Neon Postgres + Drizzle ORM · Recharts · Tailwind + shadcn/ui · Trigger.dev background jobs · Gmail OAuth.
 
 ## What's implemented (Jan 2026)
-- **Design system**: `globals.css` (palette + typography + editorial utilities), `layout.tsx` (Fraunces + Manrope + JetBrains Mono), `tailwind.config.ts` (font-display, refined sizes).
+- **Design system**: `globals.css` (palette + typography + editorial utilities + **print/PDF media query** hiding chrome), `layout.tsx` (Fraunces + Manrope + JetBrains Mono), `tailwind.config.ts` (font-display, refined sizes).
 - **UI primitives**: `button.tsx` now defaults to pill-shaped `bg-foreground` (was blue/purple gradient).
-- **Marketing landing** (`marketing-landing.tsx`): full editorial rewrite — asymmetric hero with italic accent word, editorial preview panel (evergreen ledger with amber highlights + fake bar chart), trust marquee, three-column features with divider list, metrics band, numbered steps (Roman numerals), pull-quote testimonial, dark security CTA, editorial footer with newsletter form.
-- **Dashboard layout** (`(dashboard)/layout.tsx`): serif logo + leaf mark, pill nav, paper grain overlay.
-- **Dashboard page**: serif-italic H1, tabular-numeric metric cards, workspace rows with avatar-initial + arrow reveal.
-- **Onboarding**: editorial header + serif italic workspace name, pill CTA with amber circle-arrow, refined security callout.
-- **Auth pages** (sign-in / sign-up): centered editorial wrapper with paper grain + ambient glows + serif heading.
-- **Client detail page**: editorial header, pill "View Analytics" CTA.
-- **Analytics — Google Stitch reframe (Jan 2026 v3) · "Intelligence"**: Data-first command-center redesign leveraging every field of `AdvancedInsights`:
-  - **Command bar masthead**: title + amber pulsing "LIVE" pill + metadata row (last-sync, workspace count, payment count) + segmented Period control (7D / 30D / 90D / YTD / ALL) + Filters + Export button
-  - **Executive KPI row** (4 cards with real mini-visualizations):
-    - Total Revenue — Fraunces value + amber delta chip vs previous period + `Spark` area curve of last 20 days
-    - Payments — count + avg-payment caption + `MiniBars` of daily counts
-    - Unique Payers — count + repeat/one-time legend dots + 2-color split progress bar
-    - Attention / Data health — alert count + severity strip (red segments for issues, amber for clear) + "Review →" link that jumps to Ledger tab
-  - **4 tabs** with icons + descriptive subtitles (Overview · Revenue · Payers · Ledger)
-  - **Overview tab**: Revenue trend (full-width) with current/previous legend → 2-col AI Narrative Insights (from `narrativeInsights[]`) + Weekly Rhythm (with peak-day pill) → Concentration Ratio strip (top-5 payers = X% of revenue)
-  - **Revenue tab**: 3+2 col Revenue Trend + Payment Size Distribution → 2-col Largest Transfers list (from `largestTransfers[]` with rank + share bar) + Payment Sources breakdown (from `distribution.bySource` with per-bank progress bars) → Concentration ratio detail with top 5 breakdown
-  - **Payers tab**: 4-pill insights band → 2+3 col Payer Segmentation Matrix (2×2 quadrant grid: Champions / Big Spenders / Loyal / At-Risk) + Top Payers ranked list (with #1 amber, avg amount + last date) → Payer Breakdown chart → **Dormant Payers panel** (from `dormantPayers[]` with days-since chips + "Reach out" CTA)
-  - **Ledger tab**: 2-col Parse Status pie (with SPF/DKIM + parse-failure detail) + Duplicate References list (from `duplicateReferences[]` with mono ref number + amount) → full transactions table
-  - Reusable primitives: `Panel`, `PanelHeader`, `Spark`, `MiniBars`, `DeltaChip`, `SegmentTile`
+- **Marketing landing** — editorial redesign (details in v1 above).
+- **Dashboard layout** — serif logo + leaf mark + pill nav (details in v1 above).
+- **Dashboard page** — serif italic H1 + tabular metric cards.
+- **Onboarding** — editorial header with amber-circle CTA.
+- **Auth pages** — editorial wrappers.
+- **Client detail page** — editorial header + pill CTA.
+- **Analytics — Google Stitch reframe (Jan 2026 v3+) · "Intelligence"** — full data-first command center. Now with **URL-driven state & real export**:
+  - **Command bar masthead**: title + amber pulsing "LIVE" pill + metadata row + segmented Period control (`?startDate` / `?endDate` in URL — triggers server re-fetch) + Filters + Export dropdown
+  - **Tab state wired to URL** (`?tab=overview|revenue|payers|ledger`) — shareable deep-links via `useSearchParams`/`useRouter.replace`, tab defaults to `overview` and query key stripped when default
+  - **Period pills drive real data queries** — click sets `?startDate`/`?endDate` params → Next.js server component re-runs → new metrics/timeSeries flow through. Custom + preset detection: reverse-derives active pill from URL params. `FilterPanel` presets removed (single source of truth = masthead pills)
+  - **Export dropdown** (`<details>` native): "Export CSV — All matching transactions" → hits `/api/analytics/export?...` (new route) with current search params → downloads Content-Disposition CSV; "Print / Save as PDF" → `window.print()` with dedicated print stylesheet hiding tabs, filters, sync banner, nav chrome, converting rounded corners to print-friendly radii, and mapping accent color to `#b45309`
+  - **KPI row**: 4 cards with real mini-visualizations (Spark curve, MiniBars, split progress, severity strip) + delta chips vs previous period
+  - **4 detailed tabs**:
+    - Overview: revenue trend (current vs prev overlay) + AI Narrative Insights + Weekly Rhythm + Concentration Ratio
+    - Revenue: trend + histogram + **Largest Transfers** list + **Payment Sources** breakdown + Concentration detail
+    - Payers: insights band + **Payer Segmentation Matrix** (2×2 quadrant computed live) + Top Payers ranked list + Payer Breakdown chart + **Dormant Payers** list
+    - Ledger: Parse Status + SPF/DKIM detail + **Duplicate References** list + Transactions table
+- **`/api/analytics/export/route.ts`** (new): Clerk-auth-gated CSV export endpoint. Reuses `parseAnalyticsFilters` so URL params drive server query. Joins `incomingTransfers` × `clients` for workspace name. Returns CSV with Content-Disposition download header (10,000 row cap).
 
 ## Core Requirements (static)
 - Read-only Gmail OAuth · SPF/DKIM verification · Canadian data residency (ca-central-1) · Clerk multi-tenancy · QuickBooks match confidence engine.

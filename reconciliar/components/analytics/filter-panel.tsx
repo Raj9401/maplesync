@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -15,160 +14,162 @@ interface FilterPanelProps {
   senders: string[];
 }
 
-const PRESETS = [
-  { label: "7D", fullLabel: "7 days", days: 7 },
-  { label: "30D", fullLabel: "30 days", days: 30 },
-  { label: "90D", fullLabel: "90 days", days: 90 },
-  { label: "YTD", fullLabel: "This year", days: -1 },
-] as const;
-
-function getPresetDates(preset: (typeof PRESETS)[number]): {
-  startDate: string;
-  endDate: string;
-} {
-  const endDate = new Date().toISOString().split("T")[0]!;
-  if (preset.days === -1) {
-    const startDate = `${new Date().getFullYear()}-01-01`;
-    return { startDate, endDate };
-  }
-  const start = new Date();
-  start.setDate(start.getDate() - preset.days);
-  return { startDate: start.toISOString().split("T")[0]!, endDate };
-}
-
 export function FilterPanel({ clients, senders }: FilterPanelProps) {
   const { filters, updateFilters, resetFilters } = useAnalyticsFilters();
   const [expanded, setExpanded] = useState(false);
 
-  const activePreset = PRESETS.find((p) => {
-    const dates = getPresetDates(p);
-    return dates.startDate === filters.startDate && dates.endDate === filters.endDate;
-  });
+  const hasActiveFilters =
+    filters.clientId !== "all" ||
+    filters.minAmount !== "" ||
+    filters.maxAmount !== "" ||
+    filters.senderName !== "" ||
+    filters.status !== "ok" ||
+    filters.granularity !== "day";
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      {/* Date presets */}
-      <div className="flex items-center rounded-xl border border-border bg-card p-1">
-        {PRESETS.map((preset) => (
-          <button
-            key={preset.label}
-            onClick={() => updateFilters(getPresetDates(preset))}
-            title={preset.fullLabel}
-            className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-all ${
-              activePreset?.label === preset.label
-                ? "bg-gradient-to-r from-brand to-brand-strong text-white shadow-sm"
-                : "text-muted-foreground hover:bg-muted hover:text-foreground"
-            }`}
-          >
-            {preset.label}
-          </button>
-        ))}
-      </div>
-
       {/* Filters toggle */}
-      <Button
-        size="sm"
-        variant={expanded ? "default" : "outline"}
+      <button
         onClick={() => setExpanded(!expanded)}
-        className={`gap-1.5 ${expanded ? "bg-brand hover:bg-brand/90" : ""}`}
+        data-testid="filter-toggle"
+        className={`inline-flex items-center gap-2 rounded-full border px-3 py-2 text-xs font-medium transition-all ${
+          expanded
+            ? "border-accent bg-accent/10 text-foreground"
+            : "border-border bg-card text-foreground/80 hover:border-foreground/40 hover:text-foreground"
+        }`}
       >
         <SlidersHorizontal className="h-3.5 w-3.5" />
         Filters
-        <ChevronDown className={`h-3.5 w-3.5 transition-transform ${expanded ? "rotate-180" : ""}`} />
-      </Button>
+        {hasActiveFilters && (
+          <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-semibold text-accent-foreground">
+            •
+          </span>
+        )}
+        <ChevronDown
+          className={`h-3.5 w-3.5 transition-transform ${
+            expanded ? "rotate-180" : ""
+          }`}
+        />
+      </button>
 
-      {/* Reset */}
-      <Button size="sm" variant="ghost" onClick={resetFilters} className="text-muted-foreground">
-        <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
-        Reset
-      </Button>
+      {/* Reset (only when there's something to reset) */}
+      {hasActiveFilters && (
+        <button
+          onClick={resetFilters}
+          data-testid="filter-reset"
+          className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-2 text-xs font-medium text-foreground/60 transition-colors hover:text-foreground"
+        >
+          <RotateCcw className="h-3.5 w-3.5" />
+          Reset
+        </button>
+      )}
 
       {/* Expanded filters */}
       {expanded && (
-        <div className="mt-4 w-full rounded-2xl border border-border bg-card p-4">
+        <div className="mt-3 w-full rounded-2xl border border-border bg-card p-5">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="space-y-2">
-              <Label className="flex items-center gap-1.5 text-xs font-medium">
+              <Label className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-foreground/60">
                 <Calendar className="h-3 w-3" />
-                Start Date
+                Start date
               </Label>
               <Input
                 type="date"
                 value={filters.startDate}
                 onChange={(e) => updateFilters({ startDate: e.target.value })}
-                className="h-9"
+                className="h-9 rounded-full px-4"
               />
             </div>
 
             <div className="space-y-2">
-              <Label className="flex items-center gap-1.5 text-xs font-medium">
+              <Label className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-foreground/60">
                 <Calendar className="h-3 w-3" />
-                End Date
+                End date
               </Label>
               <Input
                 type="date"
                 value={filters.endDate}
                 onChange={(e) => updateFilters({ endDate: e.target.value })}
-                className="h-9"
+                className="h-9 rounded-full px-4"
               />
             </div>
 
             <div className="space-y-2">
-              <Label className="text-xs font-medium">Workspace</Label>
+              <Label className="text-[11px] font-medium uppercase tracking-[0.14em] text-foreground/60">
+                Workspace
+              </Label>
               <select
                 value={filters.clientId}
-                onChange={(e) => updateFilters({ clientId: e.target.value } as Partial<FilterState>)}
-                className="h-9 w-full rounded-lg border border-border bg-background px-3 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+                onChange={(e) =>
+                  updateFilters({ clientId: e.target.value } as Partial<FilterState>)
+                }
+                className="h-9 w-full rounded-full border border-border bg-background px-4 text-sm focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
               >
                 <option value="all">All workspaces</option>
                 {clients.map((c) => (
-                  <option key={c.id} value={c.id}>{c.name}</option>
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
                 ))}
               </select>
             </div>
 
             <div className="space-y-2">
-              <Label className="text-xs font-medium">Sender</Label>
+              <Label className="text-[11px] font-medium uppercase tracking-[0.14em] text-foreground/60">
+                Sender
+              </Label>
               <select
                 value={filters.senderName}
-                onChange={(e) => updateFilters({ senderName: e.target.value } as Partial<FilterState>)}
-                className="h-9 w-full rounded-lg border border-border bg-background px-3 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+                onChange={(e) =>
+                  updateFilters({ senderName: e.target.value } as Partial<FilterState>)
+                }
+                className="h-9 w-full rounded-full border border-border bg-background px-4 text-sm focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
               >
                 <option value="">All senders</option>
                 {senders.map((s) => (
-                  <option key={s} value={s}>{s}</option>
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
                 ))}
               </select>
             </div>
 
             <div className="space-y-2">
-              <Label className="text-xs font-medium">Min Amount</Label>
+              <Label className="text-[11px] font-medium uppercase tracking-[0.14em] text-foreground/60">
+                Min amount
+              </Label>
               <Input
                 type="number"
                 placeholder="$0"
                 value={filters.minAmount}
                 onChange={(e) => updateFilters({ minAmount: e.target.value })}
-                className="h-9"
+                className="h-9 rounded-full px-4"
               />
             </div>
 
             <div className="space-y-2">
-              <Label className="text-xs font-medium">Max Amount</Label>
+              <Label className="text-[11px] font-medium uppercase tracking-[0.14em] text-foreground/60">
+                Max amount
+              </Label>
               <Input
                 type="number"
                 placeholder="No limit"
                 value={filters.maxAmount}
                 onChange={(e) => updateFilters({ maxAmount: e.target.value })}
-                className="h-9"
+                className="h-9 rounded-full px-4"
               />
             </div>
 
             <div className="space-y-2">
-              <Label className="text-xs font-medium">Status</Label>
+              <Label className="text-[11px] font-medium uppercase tracking-[0.14em] text-foreground/60">
+                Status
+              </Label>
               <select
                 value={filters.status}
-                onChange={(e) => updateFilters({ status: e.target.value } as Partial<FilterState>)}
-                className="h-9 w-full rounded-lg border border-border bg-background px-3 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+                onChange={(e) =>
+                  updateFilters({ status: e.target.value } as Partial<FilterState>)
+                }
+                className="h-9 w-full rounded-full border border-border bg-background px-4 text-sm focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
               >
                 <option value="ok">Parsed OK</option>
                 <option value="flagged">Flagged</option>
@@ -177,11 +178,15 @@ export function FilterPanel({ clients, senders }: FilterPanelProps) {
             </div>
 
             <div className="space-y-2">
-              <Label className="text-xs font-medium">Granularity</Label>
+              <Label className="text-[11px] font-medium uppercase tracking-[0.14em] text-foreground/60">
+                Granularity
+              </Label>
               <select
                 value={filters.granularity}
-                onChange={(e) => updateFilters({ granularity: e.target.value } as Partial<FilterState>)}
-                className="h-9 w-full rounded-lg border border-border bg-background px-3 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+                onChange={(e) =>
+                  updateFilters({ granularity: e.target.value } as Partial<FilterState>)
+                }
+                className="h-9 w-full rounded-full border border-border bg-background px-4 text-sm focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
               >
                 <option value="day">Daily</option>
                 <option value="week">Weekly</option>

@@ -206,3 +206,41 @@
     background-size: 100% 1px;
   }
 }
+
+/* ── Print · Save as PDF friendly ───────────────────────── */
+@media print {
+  * {
+    box-shadow: none !important;
+  }
+  body {
+    background: white !important;
+  }
+  .grain::before,
+  [aria-hidden="true"] {
+    display: none !important;
+  }
+  /* Hide interactive UI chrome */
+  header nav,
+  [data-testid="analytics-tabs"],
+  [data-testid="period-selector"],
+  [data-testid="filter-toggle"],
+  [data-testid="filter-reset"],
+  [data-testid="export-menu"],
+  [data-testid="sync-banner"],
+  [data-testid="dashboard-header"],
+  [data-testid="jump-to-ledger"],
+  button.link-underline {
+    display: none !important;
+  }
+  /* Nice color for print */
+  .text-accent {
+    color: #b45309 !important;
+  }
+  .bg-accent {
+    background: #b45309 !important;
+    color: white !important;
+  }
+  .rounded-2xl, .rounded-\[2rem\] {
+    border-radius: 12px !important;
+  }
+}
