@@ -26,14 +26,19 @@ Revamp the UI for all pages with a modern, premium look. All existing functional
 - **Onboarding**: editorial header + serif italic workspace name, pill CTA with amber circle-arrow, refined security callout.
 - **Auth pages** (sign-in / sign-up): centered editorial wrapper with paper grain + ambient glows + serif heading.
 - **Client detail page**: editorial header, pill "View Analytics" CTA.
-- **Analytics — restructured (Jan 2026 v2)**: Full restructure into a 3-tab editorial report:
-  - Masthead + evergreen hero revenue card (unchanged Fraunces `$` numbers, amber halo)
-  - Sticky editorial tab nav with Roman numerals (I Overview · II Payers · III Ledger) + amber underline
-  - **Chapter I – Overview**: 4-cell KPI band with side-accent bars (amber for primary, destructive for alerts) → revenue trend chart → weekly-rhythm heatmap (amber for peak day) → conditional alerts panel with jump-to-ledger link
-  - **Chapter II – Payers**: 4-pill insights band (total / repeat / one-time / cadence) → ranked top-5 list with #-avatars & share bar + payer breakdown bar chart side by side → repeat-vs-one-time loyalty progress bars
-  - **Chapter III – Ledger**: distribution histogram + parse status pie side by side → full transactions table
-  - Removed all off-palette cyan/blue/emerald/purple badges → unified evergreen + amber + destructive palette
-  - Editorial primitives: `Chapter`, `Panel`, `PanelHeader`, `KpiCell`, `InsightPill`
+- **Analytics — Google Stitch reframe (Jan 2026 v3) · "Intelligence"**: Data-first command-center redesign leveraging every field of `AdvancedInsights`:
+  - **Command bar masthead**: title + amber pulsing "LIVE" pill + metadata row (last-sync, workspace count, payment count) + segmented Period control (7D / 30D / 90D / YTD / ALL) + Filters + Export button
+  - **Executive KPI row** (4 cards with real mini-visualizations):
+    - Total Revenue — Fraunces value + amber delta chip vs previous period + `Spark` area curve of last 20 days
+    - Payments — count + avg-payment caption + `MiniBars` of daily counts
+    - Unique Payers — count + repeat/one-time legend dots + 2-color split progress bar
+    - Attention / Data health — alert count + severity strip (red segments for issues, amber for clear) + "Review →" link that jumps to Ledger tab
+  - **4 tabs** with icons + descriptive subtitles (Overview · Revenue · Payers · Ledger)
+  - **Overview tab**: Revenue trend (full-width) with current/previous legend → 2-col AI Narrative Insights (from `narrativeInsights[]`) + Weekly Rhythm (with peak-day pill) → Concentration Ratio strip (top-5 payers = X% of revenue)
+  - **Revenue tab**: 3+2 col Revenue Trend + Payment Size Distribution → 2-col Largest Transfers list (from `largestTransfers[]` with rank + share bar) + Payment Sources breakdown (from `distribution.bySource` with per-bank progress bars) → Concentration ratio detail with top 5 breakdown
+  - **Payers tab**: 4-pill insights band → 2+3 col Payer Segmentation Matrix (2×2 quadrant grid: Champions / Big Spenders / Loyal / At-Risk) + Top Payers ranked list (with #1 amber, avg amount + last date) → Payer Breakdown chart → **Dormant Payers panel** (from `dormantPayers[]` with days-since chips + "Reach out" CTA)
+  - **Ledger tab**: 2-col Parse Status pie (with SPF/DKIM + parse-failure detail) + Duplicate References list (from `duplicateReferences[]` with mono ref number + amount) → full transactions table
+  - Reusable primitives: `Panel`, `PanelHeader`, `Spark`, `MiniBars`, `DeltaChip`, `SegmentTile`
 
 ## Core Requirements (static)
 - Read-only Gmail OAuth · SPF/DKIM verification · Canadian data residency (ca-central-1) · Clerk multi-tenancy · QuickBooks match confidence engine.
