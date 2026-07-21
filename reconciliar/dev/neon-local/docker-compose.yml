@@ -1,0 +1,53 @@
+# Local Neon-compatible Postgres stack for development / testing.
+#
+# The app talks to Postgres through @neondatabase/serverless, which speaks
+# Neon's HTTP/WebSocket protocol over https:// only. This stack provides that
+# locally so you don't need a cloud Neon database:
+#
+#   postgres     - the actual database
+#   neon-proxy   - translates Neon HTTP/WS protocol -> Postgres wire (plain HTTP :4444)
+#   tls          - Caddy, terminates TLS on :443 and forwards to neon-proxy
+#
+# The Neon driver rewrites the connection host's first label to "api.", so a
+# DATABASE_URL host of db.localtest.me causes requests to https://api.localtest.me
+# (all *.localtest.me resolve to localhost). Point DATABASE_URL at db.localtest.me
+# and set NODE_TLS_REJECT_UNAUTHORIZED=0 (see .env.local.example notes).
+#
+# Bring up:  docker compose -f dev/neon-local/docker-compose.yml up -d
+# DDL push:  NODE_TLS_REJECT_UNAUTHORIZED=0 \
+#            DATABASE_URL='postgresql://postgres:postgres@db.localtest.me/neondb?sslmode=require' \
+#            pnpm db:push
+#            (drizzle-kit also uses the Neon driver — it must go through the proxy, not :5432)
+# Direct psql access for seeding/inspection is still available on localhost:5432.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: neondb
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  neon-proxy:
+    image: ghcr.io/timowilhelm/local-neon-http-proxy:main
+    environment:
+      PG_CONNECTION_STRING: postgres://postgres:postgres@postgres:5432/neondb
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  tls:
+    image: caddy:2-alpine
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    ports:
+      - "443:443"
+    depends_on:
+      - neon-proxy

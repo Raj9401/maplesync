@@ -1,0 +1,14 @@
+{
+	auto_https disable_redirects
+}
+
+# TLS terminator so the @neondatabase/serverless driver (which hardcodes https://)
+# can reach the plain-HTTP local Neon proxy. Caddy mints a cert from its internal
+# CA for any hostname; the app disables cert verification in local dev
+# (NODE_TLS_REJECT_UNAUTHORIZED=0), so the self-signed cert is accepted.
+# api.* is used for SQL-over-HTTP; db.* is used for the WebSocket (/v2) path
+# (drizzle-kit). Both must present a cert the driver will accept.
+api.localtest.me, db.localtest.me {
+	tls internal
+	reverse_proxy neon-proxy:4444
+}
